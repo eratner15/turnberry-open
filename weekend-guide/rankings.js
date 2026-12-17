@@ -36,15 +36,17 @@ function simulateRound(d,adjust,n=50000){
 }
 function scenario(){
  const rows=outcome||teamPicks()
- return '<p class="sub">Adjust expected strokes for any team. A negative number improves its score. Changes stay in this tab and apply only to this simulation.</p><div class="box"><div class="controls"><label>Team<select id="adjustTeam">'+options(draftTeam)+'</select></label><label>Strokes<select id="adjustVal">'+Array.from({length:25},(_,i)=>i/2-6).map(v=>'<option value="'+v+'" '+(v===(changes[draftTeam]||0)?'selected':'')+'>'+signed(v)+'</option>').join('')+'</select></label><button id="run" class="run">Simulate 50,000 rounds</button><button id="reset">Reset</button></div><div id="summary" class="note"></div><div id="localResults" aria-live="polite"><div class="simnote">'+(outcome?'Your simulation · '+days[day]+' · Change in win probability shown in percentage points.':'Published baseline · Choose a team and adjustment, then run the simulation.')+'</div><table><thead><tr><th>Team</th><th>Avg</th><th>Win</th><th>Place</th><th>Show</th></tr></thead><tbody>'+rows.map(({id,avg,p})=>'<tr><td>'+id+stamp(id)+'</td><td>'+avg.toFixed(1)+'</td>'+p.map((x,i)=>'<td>'+pct(x*100)+(i===0&&outcome?'<div class="betline">'+signed(+((x-field[day].find(r=>r[0]===id)[2])*100).toFixed(1))+' pp</div>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="note">Small changes can reflect simulation noise. Published tickets, pool estimates and shared links always use the original field.</p></div>'
+ const rank=rows.findIndex(r=>r.id===draftTeam)
+ const result=outcome?'<strong>Team '+draftTeam+' · #'+(rank+1)+' of 24 · '+pct(rows[rank].p[0]*100)+' win</strong><br>':''
+ return '<p class="sub">Adjust expected strokes for any team. A negative number improves its score. Changes stay in this tab and apply only to this simulation.</p><div class="box"><div class="controls"><label>Team<select id="adjustTeam">'+options(draftTeam)+'</select></label><label>Strokes<select id="adjustVal">'+Array.from({length:25},(_,i)=>i/2-6).map(v=>'<option value="'+v+'" '+(v===(changes[draftTeam]||0)?'selected':'')+'>'+signed(v)+'</option>').join('')+'</select></label><button id="run" class="run">Simulate 50,000 rounds</button><button id="reset">Reset</button></div><div id="summary" class="note"></div><div id="localResults" aria-live="polite"><div class="simnote">'+result+(outcome?'Your simulation · '+days[day]+' · Change in win probability shown in percentage points.':'Published baseline · Choose a team and adjustment, then run the simulation.')+'</div><table><thead><tr><th>Team</th><th>Avg</th><th>Win</th><th>Place</th><th>Show</th></tr></thead><tbody>'+rows.map(({id,avg,p})=>'<tr><td>'+id+stamp(id)+'</td><td>'+avg.toFixed(1)+'</td>'+p.map((x,i)=>'<td>'+pct(x*100)+(i===0&&outcome?'<div class="betline">'+signed(+((x-field[day].find(r=>r[0]===id)[2])*100).toFixed(1))+' pp</div>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="note">Small changes can reflect simulation noise. Published tickets, pool estimates and shared links always use the original field.</p></div>'
 }
 function wire(){
  document.querySelectorAll('[data-sort]').forEach(el=>el.onclick=()=>{sortBy=+el.dataset.sort;draw()})
  function showDetail(){
-  const sheet=$('sheet'),panel=$('teamdetail'),home=panel.parentElement
+  const sheet=$('sheet'),panel=$('teamdetail')
   sheet.append(panel)
   sheet.onclose=()=>{
-   home.append(panel)
+   document.querySelector('.rankbox + .cards').append(sheet.querySelector('#teamdetail'))
    document.querySelector('[data-team="'+selected+'"]')?.focus({preventScroll:true})
   }
   $('dismiss').onclick=()=>sheet.close()
@@ -64,19 +66,21 @@ function wire(){
   const sheet=$('sheet')
   if(sheet.open){
    sheet.querySelector('#teamdetail').remove()
-   sheet.onclose=null
    draw()
    sheet.append($('teamdetail'))
    $('pick').focus()
-   sheet.onclose=()=>{draw();document.querySelector('[data-team="'+selected+'"]')?.focus({preventScroll:true})}
   }else draw()
  }
  if(view===3){
   function status(){$('summary').textContent=Object.entries(changes).map(([id,v])=>id+' '+signed(v)).join('   •   ')||'No adjustments'}
   status()
-  $('adjustTeam').onchange=e=>{draftTeam=e.target.value;$('adjustVal').value=changes[draftTeam]||0}
+  $('adjustTeam').onchange=e=>{draftTeam=e.target.value;if(outcome)draw();else $('adjustVal').value=changes[draftTeam]||0}
   $('adjustVal').onchange=e=>{outcome=null;let x=+e.target.value;if(x)changes[draftTeam]=x;else delete changes[draftTeam];status();$('localResults').innerHTML='<p>Run again to see the updated chances.</p>'}
-  $('run').onclick=()=>{outcome=simulateRound(day,changes);draw()}
+  $('run').onclick=()=>{
+   outcome=simulateRound(day,changes)
+   draw()
+   if(innerWidth<=900)$('run').scrollIntoView({block:'start'})
+  }
   $('reset').onclick=()=>{changes={};outcome=null;draw()}
  }
 }

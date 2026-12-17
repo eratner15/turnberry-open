@@ -31,3 +31,7 @@ The table uses exact marginal probabilities across drive assignments. A separate
 Run `node check-guide.cjs` for 60 view combinations and local scenario tests.
 
 Compare teams uses the primary score model, summing the independent rounded normal score probabilities for each pair. The middle segment retains ties. These two-team odds differ from the full-field win probabilities. Pool analysis compares all five tickets across six precomputed pool scenarios. Shared URLs preserve both teams and the selected pool scenario. Local stroke edits remain private.
+
+### Touch tests
+
+From this directory with Playwright for Python installed, run `python -m playwright install --with-deps chromium webkit` and `python check-mobile.py`. Optionally pass the deployed URL as the first argument to check the live HTML against the build. The four touch profiles use WebKit and Chromium emulation, without physical hardware. Set CHROMIUM_PATH to use a system Chromium.

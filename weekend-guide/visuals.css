@@ -226,3 +226,8 @@ body:has(#sheet[open]){overflow:hidden}
  .seg button.active:focus-visible,#views button:focus-visible{outline-offset:-3px}
  .portfolio td:first-child{hyphens:auto}
 }
+
+#run:hover,#run:active,#share:hover{color:white}
+#run{scroll-margin-top:64px}
+.simnote strong{color:#095641}
+@media(max-width:690px){.simnote{font-size:14px;padding:12px}.simnote strong{font-size:15px}}
