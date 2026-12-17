@@ -1,16 +1,18 @@
 import ctypes as ct, csv, json,numpy as np
 from pathlib import Path
-from inputs import ids,mu,diff
+from inputs import ids,mu,diff,adjustments
 P=np.array([[[next(r for r in day if r[0]==i)[5+k] for i in ids] for k in range(3)] for day in json.load(open('data.json'))])
 def worlds(n,seed,size=1,shock=0):
  g=np.random.default_rng(seed)
- z=g.normal(0,1.2,(n,24)); err=g.normal(shock,3,(n,24))
+ z=g.normal(0,1.2,(n,24)); err=g.normal(0,3,(n,24))
+ if shock not in (-3,0,3): raise ValueError("Expected a precomputed index scenario")
+ offset=adjustments[:,{0:0,3:1,-3:2}[shock]]
  style=g.integers(3,size=n)
  power=np.array([.45,1,1.45])[style,None]
  pop=g.normal(0,.35,z.shape)
  result=np.zeros((n,6,7),np.float32)
  for d in range(2):
-  scores=np.rint(mu[d]+z+diff[d]*err+g.normal(0,[1.8,2.25][d],z.shape))
+  scores=np.rint(mu[d]+offset[d]+z+diff[d]*err+g.normal(0,[1.8,2.25][d],z.shape))
   top=(scores+g.random(z.shape)).argsort(1)[:,:3]
   if d==0: news=np.zeros_like(pop)
   buzz=pop+news+g.normal(0,.2,z.shape)

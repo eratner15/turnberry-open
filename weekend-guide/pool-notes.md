@@ -9,3 +9,7 @@ Daily outside pools average $1,500 win, $900 place and $600 show, scaled togethe
 Each weekend shares latent team strength across rounds. Random tiebreaks. In each separate pool include our own stakes, deduct 15%, return winning stakes and divide remaining profit equally between backed winning teams, then proportionally among their tickets. If insufficient, refund winning stakes. No dividend rounding until the final weekend total is rounded to cents. Profit means more than $100 gross.
 
 Heuristic search uses repeated mutations, rank-based grids and single-unit moves. Training sets of 8,000 to 24,000 and separate 50,000 validation weekends. Final comparisons use identical draws across strategies on 300,000 held-out weekends. Sensitivities reuse subsets to isolate changes. Results do not guarantee a global optimum or real-world edge.
+
+## Handicap sensitivity
+
+Nine indexes are flagged by the field source. For each alternative, all nine move three points together. The team-level adjustments in teams.json apply the full rating formula again with the changed player order and tee effects. This replaces the previous linear approximation for the +3 scenario. Random index error still uses a local slope. The same baseline crowd probabilities and ticket allocations are retained, with the Saturday crowd still reacting to simulated Friday scores. Each alternative uses 90,000 paired weekends. These are stress tests, not bounds on true outcomes.

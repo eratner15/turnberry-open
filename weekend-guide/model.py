@@ -28,7 +28,7 @@ def simulate(v,n):
 s=np.array([simulate(i,1000000 if i==0 else 200000) for i in range(len(variants))])
 data=[]
 with open('forecasts.csv','w') as f:
- writer=csv.writer(f)
+ writer=csv.writer(f,lineterminator='\n')
  writer.writerow(['Course','ID','Label','Mean gross','Low incl ties','Solo low','Win','Place','Show','Fair W','Fair P','Fair S','Stress W min','Stress P min','Stress S min']+[v+' win' for v in variants[1:]])
  for d in range(2):
   rows=[]

@@ -11,4 +11,4 @@ for j in range(3):
    h[:,4:]=h[:,0,None]*P[d,k][h[:,1:4].astype(int)]/(k+1)
  chunks.append(sim(r,a))
 with open('pool-results.csv','a') as f:
- w=csv.writer(f);report('Exact probability shares',np.concatenate(chunks,1))
+ w=csv.writer(f,lineterminator='\n');report('Exact probability shares',np.concatenate(chunks,1))

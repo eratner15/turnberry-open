@@ -95,18 +95,30 @@ Large pools,Split markets refined,90000,53.719,11.04,5.05,2.868,12.588,-55.53,85
 Large pools,Two days refined,90000,50.608,6.93,0.67,0.389,9.849,-49.66,70.44
 Large pools,wps refined,90000,49.347,7.97,-0.96,2.272,18.432,-67.06,93.0
 Large pools,Flexible split refined,90000,53.158,10.43,3.61,0.606,9.482,-48.82,76.97
-Unverified indexes worse by 3,Original,90000,42.319,0.61,-13.24,5.476,26.588,-79.4,96.36
-Unverified indexes worse by 3,free,90000,49.6,7.16,-0.53,3.718,16.326,-63.02,85.24
-Unverified indexes worse by 3,equal,90000,45.25,1.92,-6.3,1.718,17.396,-63.45,76.73
-Unverified indexes worse by 3,wps,90000,44.202,1.23,-9.69,5.139,25.077,-78.56,92.07
-Unverified indexes worse by 3,Single market,90000,56.719,14.09,6.56,0.211,5.08,-38.86,75.65
-Unverified indexes worse by 3,Split markets,90000,52.411,10.7,3.22,3.427,13.978,-58.39,87.77
-Unverified indexes worse by 3,Two days,90000,47.291,3.65,-3.03,0.609,11.651,-53.0,67.78
-Unverified indexes worse by 3,Flexible split,90000,52.978,11.04,3.04,0.138,5.782,-41.07,72.54
-Unverified indexes worse by 3,Split markets refined,90000,52.411,10.7,3.22,3.427,13.978,-58.39,87.77
-Unverified indexes worse by 3,Two days refined,90000,47.263,4.29,-3.06,0.609,12.13,-53.83,70.5
-Unverified indexes worse by 3,wps refined,90000,46.5,4.22,-5.57,3.066,21.269,-71.65,90.37
-Unverified indexes worse by 3,Flexible split refined,90000,52.264,10.66,2.71,0.712,10.476,-51.06,81.44
+Unverified indexes worse by 3,Original,90000,41.638,-0.07,-14.38,5.606,26.89,-79.88,95.55
+Unverified indexes worse by 3,free,90000,49.354,6.8,-0.86,3.743,16.451,-63.18,84.58
+Unverified indexes worse by 3,equal,90000,44.591,1.26,-7.08,1.786,17.827,-64.22,76.52
+Unverified indexes worse by 3,wps,90000,43.812,0.68,-10.57,5.243,25.404,-78.99,92.05
+Unverified indexes worse by 3,Single market,90000,56.663,14.05,6.53,0.214,5.109,-38.84,75.6
+Unverified indexes worse by 3,Split markets,90000,52.657,10.99,3.54,3.432,13.923,-58.23,88.1
+Unverified indexes worse by 3,Two days,90000,47.096,3.47,-3.25,0.623,11.692,-53.25,67.93
+Unverified indexes worse by 3,Flexible split,90000,52.937,11.05,3.02,0.138,5.828,-41.12,72.42
+Unverified indexes worse by 3,Split markets refined,90000,52.657,10.99,3.54,3.432,13.923,-58.23,88.1
+Unverified indexes worse by 3,Two days refined,90000,47.017,4.08,-3.36,0.623,12.214,-54.15,70.91
+Unverified indexes worse by 3,wps refined,90000,46.067,3.77,-6.17,3.16,21.538,-72.05,89.66
+Unverified indexes worse by 3,Flexible split refined,90000,52.11,10.54,2.53,0.716,10.528,-51.12,81.21
+Unverified indexes better by 3,Original,90000,53.06,19.68,5.68,4.187,19.837,-72.85,128.22
+Unverified indexes better by 3,free,90000,56.4,17.16,8.6,1.819,11.061,-52.53,95.47
+Unverified indexes better by 3,equal,90000,56.749,17.18,8.71,0.764,9.986,-49.97,94.12
+Unverified indexes better by 3,wps,90000,53.8,17.64,6.06,2.473,17.26,-66.65,114.77
+Unverified indexes better by 3,Single market,90000,47.349,4.22,-2.56,0.282,7.716,-45.88,61.59
+Unverified indexes better by 3,Split markets,90000,56.136,16.02,7.95,2.282,10.933,-52.1,93.26
+Unverified indexes better by 3,Two days,90000,55.261,12.64,5.84,0.252,7.209,-43.61,76.89
+Unverified indexes better by 3,Flexible split,90000,52.057,9.32,2.08,0.137,5.936,-41.62,68.21
+Unverified indexes better by 3,Split markets refined,90000,56.136,16.02,7.95,2.282,10.933,-52.1,93.26
+Unverified indexes better by 3,Two days refined,90000,56.317,15.29,7.34,0.252,7.442,-44.19,83.92
+Unverified indexes better by 3,wps refined,90000,52.599,13.71,3.79,1.726,15.568,-61.99,100.72
+Unverified indexes better by 3,Flexible split refined,90000,55.914,15.01,6.99,0.501,8.171,-45.8,85.89
 Exact probability shares,Original,90000,37.352,-14.81,-16.2,4.764,26.257,-78.63,51.86
 Exact probability shares,free,90000,33.264,-17.25,-14.62,2.75,15.188,-61.72,21.18
 Exact probability shares,equal,90000,32.932,-15.83,-15.07,1.149,16.033,-61.27,27.4
