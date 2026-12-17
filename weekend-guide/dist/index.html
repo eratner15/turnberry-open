@@ -134,12 +134,112 @@ footer a{color:inherit}
 }
 @media print{.credit,#compare{display:none}}
 
+/* Responsive guide */
+.rankbox tbody tr{cursor:pointer}
+.rankhint{max-width:none;font-size:14px;margin:0 0 14px}
+#content{scroll-margin-top:56px}
+#sheet{padding:0;border:none;color:inherit;width:min(480px,100%);max-width:100%;border-radius:20px 20px 0 0;margin:auto auto 0;max-height:88dvh;overscroll-behavior:contain}
+#sheet::backdrop{background:#041f1bcc}
+body:has(#sheet[open]){overflow:hidden}
+#sheet #teamdetail{border:0;padding-top:0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#dismiss{display:block;margin:6px 6px 2px auto;border:0;min-height:44px;color:#09674d;font-size:16px}
+@media screen and (min-width:901px){
+ header{padding:8px 0}.hero .intro{padding:clamp(32px,3vw,59px) 0}
+ .tabs button{padding:15px 0 12px}
+ section{padding-top:19px}.lead{margin-bottom:14px}
+ .leaders{padding:11px 0;margin-bottom:12px}
+ .rankbox th{padding-block:6px}
+ .scoregrid:not(.holes) .cards{position:sticky;top:12px}
+ .scoregrid:not(.holes) #teamdetail{grid-row:1}
+}
+@media screen and (max-width:900px){
+ #views{position:sticky;top:0;z-index:5;background:#f5f6f0;box-shadow:0 -1px #f5f6f0}
+ .rankbox+.cards #teamdetail{display:none}
+ .scoregrid:not(.holes) .cards{grid-row:auto;display:block}
+ .rankbox td button,.rankbox th button,select,.seg button,#compare{min-height:44px}
+ .rankbox th{padding-block:0}
+ select{font-size:16px}
+ .grid>*,.scoregrid>*,.cards>*,.duo>*{min-width:0}
+}
+@media screen and (max-width:690px){
+ .wide{display:none}
+ header,main,footer,.intro{width:calc(100% - 28px)}
+ header{padding:4px 0}header b{font-size:19px}header svg{width:23px}
+ #notice{position:fixed;z-index:9;top:10px;left:16px;background:#f5f6f0}
+ #share{min-height:44px;padding:8px 18px}
+ .hero .intro{padding:19px 0 42px}
+ .hero .art{height:100%;width:100%;object-position:50% 55%}
+ .hero:after{background:linear-gradient(100deg,#032f29f5 0%,#032f29ac 48%,#032f291c 94%)}
+ .intro .tag{font-size:11px;letter-spacing:1.25px;color:#ffe4a2}
+ h1{font-size:clamp(37px,11vw,54px);margin:7px 0}
+ h1 span{color:#ffe1a0}.intro p{font-size:clamp(12px,3.3vw,15px);margin:6px 0 0;text-shadow:0 1px 4px #001a17}
+ .credit{font-size:11px;padding:3px 9px;bottom:6px}
+ #views{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;margin-inline:-14px;padding:0 10px}
+ #views button{font-size:clamp(13px,3.5vw,15px);padding:0 3px;min-height:48px;min-width:44px}
+ section{padding-top:13px}
+ .lead:has(.tools){display:grid;grid-template-columns:1fr auto;gap:8px}
+ .tools{display:contents}
+ .tools .seg{grid-column:1/-1;order:0}
+ .tools #compare{font-size:13px;padding:8px 12px}
+ .seg{display:flex;flex-wrap:nowrap;padding:2px}
+ .seg button,.tools .seg button{flex:1;white-space:nowrap;font-size:14px;padding:8px 11px}
+ h2{font-size:clamp(26px,7.4vw,32px)}
+ .lead{margin-bottom:10px}
+ .leaders{padding:9px 0;row-gap:7px;border-radius:11px}
+ .leaders div{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;row-gap:0}
+ .leaders small{width:100%;font-size:11px;letter-spacing:.9px}
+ .leaders strong{font: bold 19px/1.25 Arial;letter-spacing:-.4px}
+ .leaders span{margin:0;font-size:13px}
+ .rankhint{font-size:14px;margin:0 0 10px}
+ .rankbox tr td{font-size:14px;height:49px}
+ .rankbox td button{font-size:15px}.rankbox td:first-child span{width:22px}
+ .rankbox th button,.rankbox th{font-size:12px;letter-spacing:.3px}
+ .rankbox td,.rankbox th{padding-inline:3px}
+ .rankbox td:first-child,.rankbox th:first-child{width:24%;padding-left:8px}
+ .rankbox td:nth-child(2),.rankbox th:nth-child(2){width:15%}
+ .rankbox td:last-child,.rankbox th:last-child{padding-right:8px}
+ .rankbox .mini{width:94%}
+ .portfolio td,.portfolio th{font-size:13px;line-height:1.3}
+ .portfolio button{min-height:44px;font-size:13px}
+ .portfolio table{table-layout:auto}.portfolio th:first-child{width:23%}
+ .portfolio td{overflow-wrap:normal}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .controls label{min-width:0}.controls button{grid-column:1/-1}
+ .controls select,#plan,#market{width:100%;max-width:100%}
+ .holes td,.holes th{font-size:13px}
+ .holes .teamhead{gap:0}
+ .grid .box table,#localResults table{font-size:14px}
+ .grid .box th,#localResults th{letter-spacing:.2px}
+ .grid .box,.portfolio,#content>.box{padding:14px 11px}
+ .note,.sub{line-height:1.4}
+}
+@media screen and (max-width:360px){
+ .tools #compare{padding-inline:8px;font-size:12px}
+ .rankbox td:first-child span{width:17px;font-size:11px}
+ .rankbox td button,.rankbox tr td{font-size:13px}
+ .holes td,.holes th,.portfolio td,.portfolio th,.portfolio button{font-size:12px}
+ .seg button{padding-inline:8px;font-size:13px}
+ .leaders div{padding-left:8px}
+}
+@media screen and (max-width:690px){
+ .rankbox td button{scroll-margin-top:56px}
+ .rankbox th:first-child{font-size:12px}
+ .leaders{margin-bottom:9px}
+ .leaders small{font-size:12px}
+ .rankhint{font-size:13px}
+ .intro p{font-weight:500}
+ .seg button.active{color:#fff}
+ .tools #compare{min-height:44px}
+ .seg button.active:focus-visible,#views button:focus-visible{outline-offset:-3px}
+ .portfolio td:first-child{hyphens:auto}
+}
+
 </style>
-<header><b><svg width="28" height="34" viewBox="0 0 28 34" aria-hidden="true"><ellipse cx="14" cy="29" rx="13" ry="4" fill="#197663"/><path d="M10 29V1" stroke="#153f36" stroke-width="2"/><path d="M11 1L28 7L11 13Z" fill="#cf722f"/><circle cx="19" cy="25" r="3" fill="#c3cfa9"/></svg>Weekend Guide</b><nav><span id="notice" role="status"></span><button id="share">Share guide</button></nav></header>
+<header><b><svg width="28" height="34" viewBox="0 0 28 34" aria-hidden="true"><ellipse cx="14" cy="29" rx="13" ry="4" fill="#197663"/><path d="M10 29V1" stroke="#153f36" stroke-width="2"/><path d="M11 1L28 7L11 13Z" fill="#cf722f"/><circle cx="19" cy="25" r="3" fill="#c3cfa9"/></svg>Weekend Guide</b><nav><span id="notice" role="status"></span><button id="share">Share<span class="wide"> guide</span></button></nav></header>
 <div class="hero">
 <img class="art" id="heroPhoto" referrerpolicy="no-referrer" alt="Miller, hole 18" src="https://marriott.scene7.com/is/image/marriotts7prod/miajt-miller-6393:Classic-Hor?wid=1336&amp;fit=constrain">
 <span class="credit" id="caption"></span><div class="intro"><div class="tag">Aventura, Florida &nbsp; · &nbsp; Dec 18–19, 2026</div><h1>Turnberry <span>Open</span></h1><p>24 teams &nbsp; / &nbsp; 36 holes &nbsp; / &nbsp; Three-person scramble</p></div></div>
-<main><div class="tabs" id="views"><button>Rankings</button><button>Holes</button><button>Betting card</button><button>Pool analysis</button><button>Simulate</button></div><section id="content"></section>
+<main><div class="tabs" id="views"><button>Rankings</button><button>Holes</button><button><span class="wide">Betting </span>Card</button><button>Pool<span class="wide"> analysis</span></button><button>Simulate</button></div><dialog id="sheet" aria-label="Team details"><button id="dismiss" autofocus>Done</button></dialog><section id="content"></section>
 <details><summary>How the model works</summary><p>The forecast uses the 72 indexes published at betwaggle.com/tbopen, the two scorecards and the 2024 Open results. Private edits saved in a visitor’s browser are excluded. These projections come from our own simulation and may differ from BetWaggle’s rankings. Individual indexes are adjusted for rating and slope. We weight players by index order at 55%, 30% and 15%, with a penalty for required drives from the second and third players. The drive quotas are seven, six and five. The event uses gross scores.</p><p>One million simulated weekends share team strength across both days. All 72 names, team assignments and tees match the Friday tee sheet. The field source lists 63 club-linked entries, five uncertain identity matches and four estimates. The nine flagged ratings are marked in Rankings. All handicap inputs remain provisional until confirmed with GHIN. The model includes extra uncertainty for these nine entries. The sensitivity tests recalculate player order, tee adjustments and drive penalties at each alternate index. Ties use random tiebreaks. Saturday assumes the same teams and tees, identified by Friday’s starting holes. The forecast includes no live scores.</p><p>We tested $100 tickets in $5 increments on 300,000 fresh simulated weekends. Outside money averages $1,500 to win, $900 to place and $600 to show each day. Three equally weighted scenarios vary how strongly the crowd favors high-ranked teams. Friday scores influence Saturday betting. Our own stakes affect payouts.</p><p>We assume a 15% deduction. Winning stakes are returned and the remaining profit splits equally among backed winning teams, then proportionally among tickets on each team. Actual pools, fees and settlement rules are unknown. The best results apply only to the allocations and assumptions tested.</p></details>
 </main><footer><a href="https://www.marriott.com/en-us/hotels/miajt-jw-marriott-miami-turnberry-resort-and-spa/photos/">Photography · JW Marriott Miami Turnberry</a> Independent guide · Simulated results <button onclick="window.print()">Print this view</button></footer>
 <script>
@@ -185,8 +285,37 @@ function scenario(){
 }
 function wire(){
  document.querySelectorAll('[data-sort]').forEach(el=>el.onclick=()=>{sortBy=+el.dataset.sort;draw()})
- document.querySelectorAll('[data-team]').forEach(el=>el.onclick=()=>{selected=el.dataset.team;draw();if(innerWidth<=900||$('teamdetail').getBoundingClientRect().bottom>innerHeight)$('teamdetail').scrollIntoView({block:'center'})})
- if(view===1||view===4)$('pick').onchange=e=>{selected=e.target.value;draw()}
+ function showDetail(){
+  const sheet=$('sheet'),panel=$('teamdetail'),home=panel.parentElement
+  sheet.append(panel)
+  sheet.onclose=()=>{
+   home.append(panel)
+   document.querySelector('[data-team="'+selected+'"]')?.focus({preventScroll:true})
+  }
+  $('dismiss').onclick=()=>sheet.close()
+  sheet.onclick=e=>{if(e.target===sheet)sheet.close()}
+  sheet.showModal()
+ }
+ document.querySelectorAll('[data-team]').forEach(el=>{
+  el.closest('tr').onclick=()=>{
+   selected=el.dataset.team
+   draw()
+   if(innerWidth<=900)showDetail()
+   else if($('teamdetail').getBoundingClientRect().bottom>innerHeight)$('teamdetail').scrollIntoView({block:'center'})
+  }
+ })
+ if(view===1||view===4)$('pick').onchange=e=>{
+  selected=e.target.value
+  const sheet=$('sheet')
+  if(sheet.open){
+   sheet.querySelector('#teamdetail').remove()
+   sheet.onclose=null
+   draw()
+   sheet.append($('teamdetail'))
+   $('pick').focus()
+   sheet.onclose=()=>{draw();document.querySelector('[data-team="'+selected+'"]')?.focus({preventScroll:true})}
+  }else draw()
+ }
  if(view===3){
   function status(){$('summary').textContent=Object.entries(changes).map(([id,v])=>id+' '+signed(v)).join('   •   ')||'No adjustments'}
   status()
@@ -286,7 +415,7 @@ function bindExtras(){
   const el=$('pair'+i)
   if(el)el.onchange=e=>{if(i)rival=e.target.value;else selected=e.target.value;draw();$('pair'+i).focus()}
  }
- if($('compare'))$('compare').onclick=()=>{view=view===5?1:5;draw()}
+ if($('compare'))$('compare').onclick=()=>{view=view===5?1:5;draw();if(innerWidth<=900)$('views').parentElement.scrollIntoView()}
  if($('market'))$('market').onchange=e=>{market=e.target.selectedIndex;draw();$('market').focus()}
  document.querySelectorAll('[data-ticket]').forEach(el=>el.onclick=()=>{
   plan=+el.dataset.ticket;view=0;day=0;draw();$('content').scrollIntoView()
@@ -296,7 +425,7 @@ function leaders(){
  const [first,second]=field[day]
  const lead=(team,label)=>`<div><small>${label}</small><strong>${team[0]}${stamp(team[0])}</strong><span>${pct(team[2]*100)} win</span></div>`
  return `<div class="leaders">${lead(first,'Favorite')}${lead(second,'Challenger')}<div><small>Median low</small><strong>${low[day].median}</strong><span>${low[day].median-70} vs par</span></div><div><small>Tie for low</small><strong>${pct(low[day].tie*100)}</strong></div></div>
- <p class="sub">Select a team for tee effects and break-even payouts. Win uses a random tiebreak. Place covers the top two and show the top three.</p>`
+ <p class="sub rankhint">Select a team for tee effects and payouts.<span class="wide"> Win uses a random tiebreak. Place covers the top two and show the top three.</span></p>`
 }
 
 const $=id=>document.getElementById(id),names=['Balanced weekend','Friday only','Friday $95 / Saturday $5','All three pools','Original five teams'],days=['Miller','Soffer'],pct=x=>x.toFixed(1)+'%',cash=x=>(x<0?'−':'')+'$'+Math.abs(x).toFixed(2),sum=a=>a.reduce((s,v)=>s+v,0)
@@ -306,7 +435,7 @@ const requested=location.hash.split('-')[3];if(model.ids.includes(requested))sel
 let rival=location.hash.split('-')[4],market=Math.min(5,Math.max(0,parseInt(location.hash.split('-')[5])||0))
 function draw(){
  if(!model.ids.includes(rival)||rival===selected)rival=other(selected)
- const compare='<button id="compare">'+(view===5?'← Rankings':'Compare teams ↗')+'</button>'
+ const compare='<button id="compare">'+(view===5?'← Rankings':'Compare teams')+'</button>'
  if($('caption'))$('caption').textContent=day?'Soffer  /  Holes 15 & 18':'Miller  /  Hole 18'
  const photo=$('heroPhoto')
  if(photo && photo.src!==photos[day][0]){
@@ -341,7 +470,7 @@ function draw(){
  html=head('Pool analysis',chooser)+'<p class="sub">Friday only and the $95 / $5 split are within 0.1 percentage point in the base case. Try exact probability shares to see what changes when the crowd prices every team accurately.</p>'+compareTickets()+'<div class="grid"><div class="cards"><div class="box"><h3>How the crowd bets</h3><p></p>'+['Diffuse','Proportional','Favorite heavy','Exact probability shares'].map((key,i)=>bars(['Widely spread','Rankings with random variation','Heavy favorite backing','Exact probability shares'][i],s[key][0])).join('')+'</div><div class="box"><h3>Fees and pool size</h3><p></p>'+['Zero take','Base','20% take','Small pools','Large pools'].map((key,i)=>bars(['No fee','15% fee','20% fee','40% of usual pool size','Double pool size'][i],s[key][0])).join('')+'</div></div><div class="cards">'+box+stress+warning+'</div></div>'
  }
  $('content').innerHTML=html+'<p class="note">Source · BetWaggle published field, Dec 17. All 72 indexes included. Five uncertain matches and four estimates. No independent GHIN check. Actual bets can lose the full stake.</p>'
- Array.from($('views').children).forEach((el,j)=>{let i=[1,4,0,2,3][j];el.className=i===(view===5?1:view)?'active':'';el.setAttribute('aria-pressed',i===(view===5?1:view));el.onclick=()=>{if(i===3)draftTeam=selected;view=i;draw()}})
+ Array.from($('views').children).forEach((el,j)=>{let i=[1,4,0,2,3][j];el.className=i===(view===5?1:view)?'active':'';el.setAttribute('aria-pressed',i===(view===5?1:view));el.onclick=()=>{if(i===3)draftTeam=selected;view=i;draw();if(innerWidth<=900)$('views').parentElement.scrollIntoView()}})
  document.querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>{day=+el.dataset.d;outcome=null;draw()})
  if($('plan'))$('plan').onchange=e=>{plan=e.target.selectedIndex;draw()}
  wire();bindExtras()

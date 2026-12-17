@@ -40,8 +40,37 @@ function scenario(){
 }
 function wire(){
  document.querySelectorAll('[data-sort]').forEach(el=>el.onclick=()=>{sortBy=+el.dataset.sort;draw()})
- document.querySelectorAll('[data-team]').forEach(el=>el.onclick=()=>{selected=el.dataset.team;draw();if(innerWidth<=900||$('teamdetail').getBoundingClientRect().bottom>innerHeight)$('teamdetail').scrollIntoView({block:'center'})})
- if(view===1||view===4)$('pick').onchange=e=>{selected=e.target.value;draw()}
+ function showDetail(){
+  const sheet=$('sheet'),panel=$('teamdetail'),home=panel.parentElement
+  sheet.append(panel)
+  sheet.onclose=()=>{
+   home.append(panel)
+   document.querySelector('[data-team="'+selected+'"]')?.focus({preventScroll:true})
+  }
+  $('dismiss').onclick=()=>sheet.close()
+  sheet.onclick=e=>{if(e.target===sheet)sheet.close()}
+  sheet.showModal()
+ }
+ document.querySelectorAll('[data-team]').forEach(el=>{
+  el.closest('tr').onclick=()=>{
+   selected=el.dataset.team
+   draw()
+   if(innerWidth<=900)showDetail()
+   else if($('teamdetail').getBoundingClientRect().bottom>innerHeight)$('teamdetail').scrollIntoView({block:'center'})
+  }
+ })
+ if(view===1||view===4)$('pick').onchange=e=>{
+  selected=e.target.value
+  const sheet=$('sheet')
+  if(sheet.open){
+   sheet.querySelector('#teamdetail').remove()
+   sheet.onclose=null
+   draw()
+   sheet.append($('teamdetail'))
+   $('pick').focus()
+   sheet.onclose=()=>{draw();document.querySelector('[data-team="'+selected+'"]')?.focus({preventScroll:true})}
+  }else draw()
+ }
  if(view===3){
   function status(){$('summary').textContent=Object.entries(changes).map(([id,v])=>id+' '+signed(v)).join('   •   ')||'No adjustments'}
   status()
@@ -141,7 +170,7 @@ function bindExtras(){
   const el=$('pair'+i)
   if(el)el.onchange=e=>{if(i)rival=e.target.value;else selected=e.target.value;draw();$('pair'+i).focus()}
  }
- if($('compare'))$('compare').onclick=()=>{view=view===5?1:5;draw()}
+ if($('compare'))$('compare').onclick=()=>{view=view===5?1:5;draw();if(innerWidth<=900)$('views').parentElement.scrollIntoView()}
  if($('market'))$('market').onchange=e=>{market=e.target.selectedIndex;draw();$('market').focus()}
  document.querySelectorAll('[data-ticket]').forEach(el=>el.onclick=()=>{
   plan=+el.dataset.ticket;view=0;day=0;draw();$('content').scrollIntoView()
@@ -151,5 +180,5 @@ function leaders(){
  const [first,second]=field[day]
  const lead=(team,label)=>`<div><small>${label}</small><strong>${team[0]}${stamp(team[0])}</strong><span>${pct(team[2]*100)} win</span></div>`
  return `<div class="leaders">${lead(first,'Favorite')}${lead(second,'Challenger')}<div><small>Median low</small><strong>${low[day].median}</strong><span>${low[day].median-70} vs par</span></div><div><small>Tie for low</small><strong>${pct(low[day].tie*100)}</strong></div></div>
- <p class="sub">Select a team for tee effects and break-even payouts. Win uses a random tiebreak. Place covers the top two and show the top three.</p>`
+ <p class="sub rankhint">Select a team for tee effects and payouts.<span class="wide"> Win uses a random tiebreak. Place covers the top two and show the top three.</span></p>`
 }

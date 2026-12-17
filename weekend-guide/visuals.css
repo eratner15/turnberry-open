@@ -126,3 +126,103 @@ footer a{color:inherit}
 .tools button{padding:9px;font-size:12px}.tools .seg{gap:0}
 }
 @media print{.credit,#compare{display:none}}
+
+/* Responsive guide */
+.rankbox tbody tr{cursor:pointer}
+.rankhint{max-width:none;font-size:14px;margin:0 0 14px}
+#content{scroll-margin-top:56px}
+#sheet{padding:0;border:none;color:inherit;width:min(480px,100%);max-width:100%;border-radius:20px 20px 0 0;margin:auto auto 0;max-height:88dvh;overscroll-behavior:contain}
+#sheet::backdrop{background:#041f1bcc}
+body:has(#sheet[open]){overflow:hidden}
+#sheet #teamdetail{border:0;padding-top:0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#dismiss{display:block;margin:6px 6px 2px auto;border:0;min-height:44px;color:#09674d;font-size:16px}
+@media screen and (min-width:901px){
+ header{padding:8px 0}.hero .intro{padding:clamp(32px,3vw,59px) 0}
+ .tabs button{padding:15px 0 12px}
+ section{padding-top:19px}.lead{margin-bottom:14px}
+ .leaders{padding:11px 0;margin-bottom:12px}
+ .rankbox th{padding-block:6px}
+ .scoregrid:not(.holes) .cards{position:sticky;top:12px}
+ .scoregrid:not(.holes) #teamdetail{grid-row:1}
+}
+@media screen and (max-width:900px){
+ #views{position:sticky;top:0;z-index:5;background:#f5f6f0;box-shadow:0 -1px #f5f6f0}
+ .rankbox+.cards #teamdetail{display:none}
+ .scoregrid:not(.holes) .cards{grid-row:auto;display:block}
+ .rankbox td button,.rankbox th button,select,.seg button,#compare{min-height:44px}
+ .rankbox th{padding-block:0}
+ select{font-size:16px}
+ .grid>*,.scoregrid>*,.cards>*,.duo>*{min-width:0}
+}
+@media screen and (max-width:690px){
+ .wide{display:none}
+ header,main,footer,.intro{width:calc(100% - 28px)}
+ header{padding:4px 0}header b{font-size:19px}header svg{width:23px}
+ #notice{position:fixed;z-index:9;top:10px;left:16px;background:#f5f6f0}
+ #share{min-height:44px;padding:8px 18px}
+ .hero .intro{padding:19px 0 42px}
+ .hero .art{height:100%;width:100%;object-position:50% 55%}
+ .hero:after{background:linear-gradient(100deg,#032f29f5 0%,#032f29ac 48%,#032f291c 94%)}
+ .intro .tag{font-size:11px;letter-spacing:1.25px;color:#ffe4a2}
+ h1{font-size:clamp(37px,11vw,54px);margin:7px 0}
+ h1 span{color:#ffe1a0}.intro p{font-size:clamp(12px,3.3vw,15px);margin:6px 0 0;text-shadow:0 1px 4px #001a17}
+ .credit{font-size:11px;padding:3px 9px;bottom:6px}
+ #views{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;margin-inline:-14px;padding:0 10px}
+ #views button{font-size:clamp(13px,3.5vw,15px);padding:0 3px;min-height:48px;min-width:44px}
+ section{padding-top:13px}
+ .lead:has(.tools){display:grid;grid-template-columns:1fr auto;gap:8px}
+ .tools{display:contents}
+ .tools .seg{grid-column:1/-1;order:0}
+ .tools #compare{font-size:13px;padding:8px 12px}
+ .seg{display:flex;flex-wrap:nowrap;padding:2px}
+ .seg button,.tools .seg button{flex:1;white-space:nowrap;font-size:14px;padding:8px 11px}
+ h2{font-size:clamp(26px,7.4vw,32px)}
+ .lead{margin-bottom:10px}
+ .leaders{padding:9px 0;row-gap:7px;border-radius:11px}
+ .leaders div{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;row-gap:0}
+ .leaders small{width:100%;font-size:11px;letter-spacing:.9px}
+ .leaders strong{font: bold 19px/1.25 Arial;letter-spacing:-.4px}
+ .leaders span{margin:0;font-size:13px}
+ .rankhint{font-size:14px;margin:0 0 10px}
+ .rankbox tr td{font-size:14px;height:49px}
+ .rankbox td button{font-size:15px}.rankbox td:first-child span{width:22px}
+ .rankbox th button,.rankbox th{font-size:12px;letter-spacing:.3px}
+ .rankbox td,.rankbox th{padding-inline:3px}
+ .rankbox td:first-child,.rankbox th:first-child{width:24%;padding-left:8px}
+ .rankbox td:nth-child(2),.rankbox th:nth-child(2){width:15%}
+ .rankbox td:last-child,.rankbox th:last-child{padding-right:8px}
+ .rankbox .mini{width:94%}
+ .portfolio td,.portfolio th{font-size:13px;line-height:1.3}
+ .portfolio button{min-height:44px;font-size:13px}
+ .portfolio table{table-layout:auto}.portfolio th:first-child{width:23%}
+ .portfolio td{overflow-wrap:normal}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .controls label{min-width:0}.controls button{grid-column:1/-1}
+ .controls select,#plan,#market{width:100%;max-width:100%}
+ .holes td,.holes th{font-size:13px}
+ .holes .teamhead{gap:0}
+ .grid .box table,#localResults table{font-size:14px}
+ .grid .box th,#localResults th{letter-spacing:.2px}
+ .grid .box,.portfolio,#content>.box{padding:14px 11px}
+ .note,.sub{line-height:1.4}
+}
+@media screen and (max-width:360px){
+ .tools #compare{padding-inline:8px;font-size:12px}
+ .rankbox td:first-child span{width:17px;font-size:11px}
+ .rankbox td button,.rankbox tr td{font-size:13px}
+ .holes td,.holes th,.portfolio td,.portfolio th,.portfolio button{font-size:12px}
+ .seg button{padding-inline:8px;font-size:13px}
+ .leaders div{padding-left:8px}
+}
+@media screen and (max-width:690px){
+ .rankbox td button{scroll-margin-top:56px}
+ .rankbox th:first-child{font-size:12px}
+ .leaders{margin-bottom:9px}
+ .leaders small{font-size:12px}
+ .rankhint{font-size:13px}
+ .intro p{font-weight:500}
+ .seg button.active{color:#fff}
+ .tools #compare{min-height:44px}
+ .seg button.active:focus-visible,#views button:focus-visible{outline-offset:-3px}
+ .portfolio td:first-child{hyphens:auto}
+}
