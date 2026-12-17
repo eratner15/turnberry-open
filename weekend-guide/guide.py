@@ -11,4 +11,4 @@ summary,low,model=[json.loads(Path(f+'.json').read_text()) for f in ('field-summ
 del model['adjustments']
 art=Path('guide.tpl').read_text()
 holes=json.loads(Path("holes.json").read_text())
-Path('dist/index.html').write_text(art.replace('VISUALS_HERE',Path('visuals.css').read_text()).replace('RANKINGS_HERE',Path('rankings.js').read_text()).replace('DATAHERE',json.dumps([data,stakes,stats,summary,low,model,holes],separators=(',',':'))))
+Path('dist/index.html').write_text(art.replace('VISUALS_HERE',Path('type.css').read_text()+Path('visuals.css').read_text()).replace('RANKINGS_HERE',Path('rankings.js').read_text()).replace('DATAHERE',json.dumps([data,stakes,stats,summary,low,model,holes],separators=(',',':'))))

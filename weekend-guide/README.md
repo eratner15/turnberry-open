@@ -35,3 +35,5 @@ Compare teams uses the primary score model, summing the independent rounded norm
 ### Touch tests
 
 From this directory with Playwright for Python installed, run `python -m playwright install --with-deps chromium webkit` and `python check-mobile.py`. Optionally pass the deployed URL as the first argument to check the live HTML against the build. The four touch profiles use WebKit and Chromium emulation, without physical hardware. Set CHROMIUM_PATH to use a system Chromium.
+
+The standalone page embeds DM Sans and Fraunces from Fontsource in type.css, with their SIL Open Font License notices. Ranking badges follow the current sort. Hole bars use a 0–100% scale. Pool cards expand independently. The slider changes expected gross strokes in half-stroke steps, with changes in win, place and show measured against the published field.

@@ -28,7 +28,7 @@ def test(p, device):
     def nav(n):
         L("#views button").nth(n).tap()
         assert L("#views button").nth(n).get_attribute("aria-pressed") == "true"
-        assert -1 <= L("h2").bounding_box()["y"] < 200
+        assert -1 <= L("h2").first.bounding_box()["y"] < 200
 
     try:
         if url == "build":
@@ -79,12 +79,13 @@ def test(p, device):
                 L("#market").select_option(index=n)
                 assert L("[data-ticket]").count() == 5
             check("pool")
+            L(".offer summary").nth(2).tap()
             L('[data-ticket="2"]').tap()
             assert L("#plan").evaluate("e=>e.selectedIndex") == 2
             nav(4)
             L("[data-d]").nth(d).tap()
             L("#adjustTeam").select_option("1A")
-            L("#adjustVal").select_option("-6")
+            L("#adjustVal").fill("-6")
             start = time.monotonic()
             L("#run").tap()
             assert "Your simulation" in L("#localResults").inner_text()

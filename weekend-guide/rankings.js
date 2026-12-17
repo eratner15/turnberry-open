@@ -17,7 +17,7 @@ function detail(){
 }
 function ranking(){
  const rows=field[day].slice().sort((a,b)=>sortBy===1?a[1]-b[1]:b[sortBy]-a[sortBy])
- return '<div class="scoregrid"><div class="box rankbox"><table aria-label="Team probabilities"><thead><tr>'+['Team','Avg','Win','Place','Show'].map((n,k)=>k?'<th '+(sortBy===k?'aria-sort="'+(k===1?'ascending':'descending')+'"':'')+'><button data-sort="'+k+'">'+n+(sortBy===k?' ▾':'')+'</button></th>':'<th>Team</th>').join('')+'</tr></thead><tbody>'+rows.map(([id,avg,...a],j)=>'<tr class="'+(id===selected?'picked':'')+'"><td><button data-team="'+id+'" aria-pressed="'+(id===selected)+'"><span>'+(j+1)+'</span>'+id+stamp(id)+'</button></td><td>'+avg.toFixed(1)+'</td>'+a.slice(0,3).map(x=>'<td>'+pct(x*100)+'<div class="mini"><i style="width:'+x*100/.35+'%"></i></div></td>').join('')+'</tr>').join('')+'</tbody></table><p class="note legend">* Uncertain identity &nbsp; † Estimated index · Bars share a 35% scale. Average scores are gross strokes.</p></div><aside class="cards">'+chart()+detail()+'</aside></div>'
+ return '<div class="scoregrid"><div class="box rankbox"><table aria-label="Team probabilities"><thead><tr>'+['Team','Avg','Win','Place','Show'].map((n,k)=>k?'<th '+(sortBy===k?'aria-sort="'+(k===1?'ascending':'descending')+'"':'')+'><button data-sort="'+k+'">'+n+(sortBy===k?' ▾':'')+'</button></th>':'<th>Team</th>').join('')+'</tr></thead><tbody>'+rows.map(([id,avg,...a],j)=>'<tr data-position="'+(j+1)+'" class="'+(id===selected?'picked':'')+'"><td><button data-team="'+id+'" aria-pressed="'+(id===selected)+'"><span>'+(j+1)+'</span>'+id+stamp(id)+'</button></td><td>'+avg.toFixed(1)+'</td>'+a.slice(0,3).map(x=>'<td>'+pct(x*100)+'<div class="mini"><i style="width:'+x*100/.35+'%"></i></div></td>').join('')+'</tr>').join('')+'</tbody></table><p class="note legend">* Uncertain identity &nbsp; † Estimated index · Bars share a 35% scale. Average scores are gross strokes.</p></div><aside class="cards">'+chart()+detail()+'</aside></div>'
 }
 function simulateRound(d,adjust,n=50000){
  const base=model.ids.map((id,i)=>model.mu[d][i]+(adjust[id]||0)),counts=base.map(()=>[0,0,0])
@@ -37,8 +37,21 @@ function simulateRound(d,adjust,n=50000){
 function scenario(){
  const rows=outcome||teamPicks()
  const rank=rows.findIndex(r=>r.id===draftTeam)
- const result=outcome?'<strong>Team '+draftTeam+' · #'+(rank+1)+' of 24 · '+pct(rows[rank].p[0]*100)+' win</strong><br>':''
- return '<p class="sub">Adjust expected strokes for any team. A negative number improves its score. Changes stay in this tab and apply only to this simulation.</p><div class="box"><div class="controls"><label>Team<select id="adjustTeam">'+options(draftTeam)+'</select></label><label>Strokes<select id="adjustVal">'+Array.from({length:25},(_,i)=>i/2-6).map(v=>'<option value="'+v+'" '+(v===(changes[draftTeam]||0)?'selected':'')+'>'+signed(v)+'</option>').join('')+'</select></label><button id="run" class="run">Simulate 50,000 rounds</button><button id="reset">Reset</button></div><div id="summary" class="note"></div><div id="localResults" aria-live="polite"><div class="simnote">'+result+(outcome?'Your simulation · '+days[day]+' · Change in win probability shown in percentage points.':'Published baseline · Choose a team and adjustment, then run the simulation.')+'</div><table><thead><tr><th>Team</th><th>Avg</th><th>Win</th><th>Place</th><th>Show</th></tr></thead><tbody>'+rows.map(({id,avg,p})=>'<tr><td>'+id+stamp(id)+'</td><td>'+avg.toFixed(1)+'</td>'+p.map((x,i)=>'<td>'+pct(x*100)+(i===0&&outcome?'<div class="betline">'+signed(+((x-field[day].find(r=>r[0]===id)[2])*100).toFixed(1))+' pp</div>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="note">Small changes can reflect simulation noise. Published tickets, pool estimates and shared links always use the original field.</p></div>'
+ const base=teamPicks().find(t=>t.id===draftTeam)
+ const v=changes[draftTeam]||0
+ const result=outcome?`<div class="simnote"><strong>Team ${draftTeam} · #${rank+1} of 24</strong><div>Your simulation · ${days[day]}</div>
+  <div class="before"><span></span><span>Before</span><span>After</span><span>Change</span>
+  ${['Win','Place','Show'].map((n,k)=>{
+   const a=base.p[k]*100,b=rows[rank].p[k]*100
+   return `<b>${n}</b><span>${pct(a)}</span><b>${pct(b)}</b><span>${signed(+((b-a).toFixed(1)))} pp</span>`
+  }).join('')}</div>Changes are in percentage points.</div>`:'<div class="simnote">Published baseline · Use the slider to change a team’s projected score.</div>'
+ return `<div class="box lab"><div class="labtop"><label for="adjustTeam">Team</label><select id="adjustTeam">${options(draftTeam)}</select></div>
+ <label class="labtop" for="adjustVal">Stroke adjustment <output id="amount">${signed(v)}</output></label>
+ <input type="range" min="-6" max="6" step="0.5" id="adjustVal" value="${v}" style="--pos:${(v+6)/12*100}%">
+ <div class="scale"><span>−6 better</span><span>0</span><span>+6 worse</span></div>
+ <div id="summary" class="note"></div>
+ <div class="actions"><button id="run" class="run">Simulate 50,000 rounds</button><button id="reset">Reset</button></div>
+ <div id="localResults" aria-live="polite">${result}`+'<table><thead><tr><th>Team</th><th>Avg</th><th>Win</th><th>Place</th><th>Show</th></tr></thead><tbody>'+rows.map(({id,avg,p})=>'<tr><td>'+id+stamp(id)+'</td><td>'+avg.toFixed(1)+'</td>'+p.map((x,i)=>'<td>'+pct(x*100)+(i===0&&outcome?'<div class="betline">'+signed(+((x-field[day].find(r=>r[0]===id)[2])*100).toFixed(1))+' pp</div>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="note">Small changes can reflect simulation noise. Published tickets, pool estimates and shared links always use the original field.</p></div>'
 }
 function wire(){
  document.querySelectorAll('[data-sort]').forEach(el=>el.onclick=()=>{sortBy=+el.dataset.sort;draw()})
@@ -74,8 +87,15 @@ function wire(){
  if(view===3){
   function status(){$('summary').textContent=Object.entries(changes).map(([id,v])=>id+' '+signed(v)).join('   •   ')||'No adjustments'}
   status()
-  $('adjustTeam').onchange=e=>{draftTeam=e.target.value;if(outcome)draw();else $('adjustVal').value=changes[draftTeam]||0}
-  $('adjustVal').onchange=e=>{outcome=null;let x=+e.target.value;if(x)changes[draftTeam]=x;else delete changes[draftTeam];status();$('localResults').innerHTML='<p>Run again to see the updated chances.</p>'}
+  $('adjustTeam').onchange=e=>{draftTeam=e.target.value;draw()}
+  $('adjustVal').oninput=e=>{
+   outcome=null
+   const x=+e.target.value
+   $('amount').textContent=signed(x)
+   e.target.style.setProperty('--pos',((x+6)/12*100)+'%')
+   if(x)changes[draftTeam]=x;else delete changes[draftTeam];status()
+   $('localResults').innerHTML='<p class="note">Run the simulation to update the results.</p>'
+  }
   $('run').onclick=()=>{
    outcome=simulateRound(day,changes)
    draw()
@@ -102,12 +122,12 @@ function holeView(){
  const primary=field[day].find(r=>r[0]===selected)[2]
  const caption=day?'Soffer · Holes 16 & 17':'Miller · Hole 7'
  const row=([yards,bird,bogey],i)=>`<tr><td>${i+1}</td><td>${par[i]}</td><td>${Math.round(yards)}</td><td>${si[i]}</td>
- <td><span class="bird" style="--fill:${bird*100}%">${Math.round(100*bird)}%</span></td>
- <td>${Math.round(100*bogey)}%</td><td class="${edge[i]<0?'cost':'gain'}">${signed(edge[i].toFixed(2))}</td></tr>`
+ <td><span class="chance bird" style="--fill:${bird*100}%">${Math.round(100*bird)}%</span></td>
+ <td><span class="chance bogey" style="--fill:${bogey*100}%">${Math.round(100*bogey)}%</span></td><td class="${edge[i]<0?'cost':'gain'}">${signed(edge[i].toFixed(2))}</td></tr>`
  return `<div class="scoregrid holes"><div class="box">
  <div class="teamhead"><label for="pick" class="tag">Team scorecard</label><select id="pick">${options(selected)}</select></div>
- <p class="note">Yards average the team’s tees using the drive quotas. SI is stroke index. Birdie includes better scores and bogey includes worse. Positive edge means strokes saved against the field.</p>
- <table><thead><tr><th>No.</th><th>Par</th><th>Yds</th><th>SI</th><th>Birdie</th><th>Bogey</th><th>Edge</th></tr></thead><tbody>${team.map(row).join('')}</tbody></table></div>
+ <p class="note">Bars show birdie or better and bogey or worse. A positive edge is the number of strokes saved against the field.</p>
+ <table><thead><tr><th>No.</th><th>Par</th><th>Yds</th><th>SI</th><th>Birdie</th><th>Bogey</th><th>Edge</th></tr></thead><tbody>${team.map(row).join('')}</tbody></table><p class="note">SI is stroke index. Yardage is weighted by required drives from each tee.</p></div>
  <div class="cards"><div class="dark course"><img referrerpolicy="no-referrer" src="${photos[day][1]}" alt="${caption}"><div class="tag">${caption}</div>
  <h3>Team ${selected}</h3><p>Strongest relative hole <b>№ ${best+1}</b> (${signed(edge[best].toFixed(2))}). Weakest relative hole <b>№ ${worst+1}</b> (${signed(edge[worst].toFixed(2))}).</p>
  <div class="prices">${[3,4,5].map(p=>`<div>Par ${p}s<b>${signed(sum(edge.filter((_,i)=>par[i]===p)).toFixed(2))}</b></div>`).join('')}</div>
@@ -160,14 +180,20 @@ function comparePanel(){
 function compareTickets(){
  const cases=['Base','Diffuse','Favorite heavy','Exact probability shares','Small pools','20% take']
  const labels=['Base pools','Widely spread bets','Heavy favorite backing','Exact probability shares','Smaller pools','20% fee']
- return `<div class="box portfolio"><div class="flex"><h3>Compare $100 tickets</h3><select id="market" aria-label="Pool scenario">${cases.map((k,i)=>'<option '+(market===i?'selected':'')+'>'+labels[i]+'</option>').join('')}</select></div>
- <p class="note">Select a ticket to see its bets. Profit means returning more than $100. Loss columns include the stake.</p>
- <table><thead><tr><th>Ticket</th><th>Profit</th><th>Mean net</th><th>Lose $50+</th><th>Lose $100</th></tr></thead><tbody>
+ return `<div class="offers">
+ <label for="market" class="tag">Pool scenario</label>
+ <select id="market">${cases.map((k,i)=>'<option '+(market===i?'selected':'')+'>'+labels[i]+'</option>').join('')}</select>
+ <p class="note">Profit means returning more than $100. Expand a ticket to see its risks and daily split.</p>
  ${names.map((name,i)=>{
-  const [p,net,,all,half]=stats[i][cases[market]]
-  return `<tr class="${i===plan?'current':''}"><td><button data-ticket="${i}">${name}</button></td><td>${pct(p)}</td><td class="${net<0?'cost':'gain'}">${cash(net)}</td><td>${pct(half)}</td><td>${all.toFixed(2)}%</td></tr>`
- }).join('')}</tbody></table>
- <p class="note">This scenario affects only this comparison. The cards below show the base case and individual sensitivity tests.</p></div>`
+  const [p,net,median,all,half]=stats[i][cases[market]]
+  const friday=sum(Object.values(stakes[i].Miller).map(sum))
+  return `<details class="offer" ${i===plan?'open':''}>
+   <summary><span>${name}<small>Fri $${friday} · Sat $${100-friday}</small></span>
+   <span>${pct(p)}<small>Profit chance</small></span></summary>
+   <div class="risks"><span>Mean net<b>${cash(net)}</b></span><span>Median net<b>${cash(median)}</b></span>
+   <span>Lose $50+<b>${pct(half)}</b></span><span>Lose $100<b>${all.toFixed(2)}%</b></span></div>
+   <button data-ticket="${i}">View betting card</button></details>`
+ }).join('')}</div>`
 }
 function bindExtras(){
  for(const i of [0,1]){
