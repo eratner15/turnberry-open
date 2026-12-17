@@ -1,0 +1,168 @@
+Strategy,Day,Team,Win,Place,Show,Total
+Original,Miller,3B,5,5,5,15
+Original,Miller,11B,0,5,5,10
+Original,Miller,13B,0,0,5,5
+Original,Miller,15B,0,0,5,5
+Original,Miller,18B,5,5,5,15
+Original,Soffer,3B,5,5,5,15
+Original,Soffer,11B,0,0,5,5
+Original,Soffer,13B,0,5,5,10
+Original,Soffer,15B,0,0,5,5
+Original,Soffer,18B,5,5,5,15
+free,Miller,3B,0,10,10,20
+free,Miller,9B,0,5,0,5
+free,Miller,10A,0,5,0,5
+free,Miller,11B,0,5,5,10
+free,Miller,12B,0,0,5,5
+free,Miller,13A,0,5,5,10
+free,Miller,13B,0,5,5,10
+free,Miller,15A,0,5,0,5
+free,Miller,15B,0,5,5,10
+free,Miller,16A,0,0,5,5
+free,Miller,18A,0,5,0,5
+free,Miller,18B,0,5,5,10
+equal,Miller,3B,0,5,5,10
+equal,Miller,11B,0,5,5,10
+equal,Miller,13A,0,0,5,5
+equal,Miller,13B,0,0,5,5
+equal,Miller,15B,0,0,5,5
+equal,Miller,18A,0,5,0,5
+equal,Miller,18B,0,5,5,10
+equal,Soffer,3B,0,5,5,10
+equal,Soffer,9A,0,0,5,5
+equal,Soffer,11B,0,0,5,5
+equal,Soffer,13A,0,0,5,5
+equal,Soffer,13B,0,0,5,5
+equal,Soffer,15B,0,0,5,5
+equal,Soffer,18A,0,0,5,5
+equal,Soffer,18B,0,5,5,10
+wps,Miller,3B,0,10,5,15
+wps,Miller,11B,0,5,5,10
+wps,Miller,13B,0,5,5,10
+wps,Miller,18B,5,5,5,15
+wps,Soffer,3B,5,0,5,10
+wps,Soffer,9A,0,0,5,5
+wps,Soffer,13A,0,0,5,5
+wps,Soffer,13B,0,5,5,10
+wps,Soffer,15A,0,0,5,5
+wps,Soffer,15B,0,0,5,5
+wps,Soffer,18B,0,5,5,10
+Single market,Miller,3B,0,0,10,10
+Single market,Miller,9A,0,0,5,5
+Single market,Miller,9B,0,0,5,5
+Single market,Miller,10A,0,0,5,5
+Single market,Miller,10B,0,0,5,5
+Single market,Miller,11A,0,0,5,5
+Single market,Miller,11B,0,0,10,10
+Single market,Miller,12A,0,0,5,5
+Single market,Miller,12B,0,0,5,5
+Single market,Miller,13A,0,0,5,5
+Single market,Miller,13B,0,0,10,10
+Single market,Miller,15A,0,0,5,5
+Single market,Miller,15B,0,0,10,10
+Single market,Miller,18A,0,0,5,5
+Single market,Miller,18B,0,0,10,10
+Split markets,Miller,3B,0,10,5,15
+Split markets,Miller,9B,0,5,0,5
+Split markets,Miller,10A,0,5,0,5
+Split markets,Miller,10B,0,5,0,5
+Split markets,Miller,11B,0,5,5,10
+Split markets,Miller,12B,0,5,0,5
+Split markets,Miller,13A,0,5,0,5
+Split markets,Miller,13B,0,5,5,10
+Split markets,Miller,15A,0,5,0,5
+Split markets,Miller,15B,0,5,5,10
+Split markets,Miller,18A,0,5,5,10
+Split markets,Miller,18B,0,10,5,15
+Two days,Miller,3B,0,0,10,10
+Two days,Miller,10A,0,0,5,5
+Two days,Miller,11B,0,0,5,5
+Two days,Miller,13A,0,0,5,5
+Two days,Miller,13B,0,0,5,5
+Two days,Miller,15B,0,0,5,5
+Two days,Miller,18A,0,0,5,5
+Two days,Miller,18B,0,0,10,10
+Two days,Soffer,3B,0,0,5,5
+Two days,Soffer,9B,0,0,5,5
+Two days,Soffer,10A,0,0,5,5
+Two days,Soffer,11B,0,0,5,5
+Two days,Soffer,13A,0,0,5,5
+Two days,Soffer,13B,0,0,5,5
+Two days,Soffer,15A,0,0,5,5
+Two days,Soffer,15B,0,0,5,5
+Two days,Soffer,18A,0,0,5,5
+Two days,Soffer,18B,0,0,5,5
+Flexible split,Miller,3B,0,0,10,10
+Flexible split,Miller,9A,0,0,5,5
+Flexible split,Miller,9B,0,0,5,5
+Flexible split,Miller,10A,0,0,5,5
+Flexible split,Miller,10B,0,0,5,5
+Flexible split,Miller,11A,0,0,5,5
+Flexible split,Miller,11B,0,0,10,10
+Flexible split,Miller,12A,0,0,5,5
+Flexible split,Miller,12B,0,0,5,5
+Flexible split,Miller,13A,0,0,5,5
+Flexible split,Miller,13B,0,0,5,5
+Flexible split,Miller,15A,0,0,5,5
+Flexible split,Miller,15B,0,0,5,5
+Flexible split,Miller,18A,0,0,5,5
+Flexible split,Miller,18B,0,0,10,10
+Flexible split,Soffer,3B,0,0,5,5
+Flexible split,Soffer,18B,0,0,5,5
+Split markets refined,Miller,3B,0,10,5,15
+Split markets refined,Miller,9B,0,5,0,5
+Split markets refined,Miller,10A,0,5,0,5
+Split markets refined,Miller,10B,0,5,0,5
+Split markets refined,Miller,11B,0,5,5,10
+Split markets refined,Miller,12B,0,5,0,5
+Split markets refined,Miller,13A,0,5,0,5
+Split markets refined,Miller,13B,0,5,5,10
+Split markets refined,Miller,15A,0,5,0,5
+Split markets refined,Miller,15B,0,5,5,10
+Split markets refined,Miller,18A,0,5,5,10
+Split markets refined,Miller,18B,0,10,5,15
+Two days refined,Miller,3B,0,5,5,10
+Two days refined,Miller,10A,0,0,5,5
+Two days refined,Miller,11B,0,0,5,5
+Two days refined,Miller,13A,0,0,5,5
+Two days refined,Miller,13B,0,0,5,5
+Two days refined,Miller,15B,0,0,5,5
+Two days refined,Miller,18A,0,0,5,5
+Two days refined,Miller,18B,0,5,5,10
+Two days refined,Soffer,3B,0,0,5,5
+Two days refined,Soffer,9B,0,0,5,5
+Two days refined,Soffer,10A,0,0,5,5
+Two days refined,Soffer,11B,0,0,5,5
+Two days refined,Soffer,13A,0,0,5,5
+Two days refined,Soffer,13B,0,0,5,5
+Two days refined,Soffer,15A,0,0,5,5
+Two days refined,Soffer,15B,0,0,5,5
+Two days refined,Soffer,18A,0,0,5,5
+Two days refined,Soffer,18B,0,0,5,5
+wps refined,Miller,3B,0,10,5,15
+wps refined,Miller,11B,0,5,5,10
+wps refined,Miller,13B,0,5,5,10
+wps refined,Miller,15B,5,0,0,5
+wps refined,Miller,18B,0,5,5,10
+wps refined,Soffer,3B,5,0,5,10
+wps refined,Soffer,10A,0,0,5,5
+wps refined,Soffer,11B,0,0,5,5
+wps refined,Soffer,13A,0,0,5,5
+wps refined,Soffer,13B,0,0,5,5
+wps refined,Soffer,15A,0,0,5,5
+wps refined,Soffer,15B,0,0,5,5
+wps refined,Soffer,18B,0,5,5,10
+Flexible split refined,Miller,3B,0,5,10,15
+Flexible split refined,Miller,9A,0,0,5,5
+Flexible split refined,Miller,9B,0,0,5,5
+Flexible split refined,Miller,10A,0,0,5,5
+Flexible split refined,Miller,10B,0,0,5,5
+Flexible split refined,Miller,11B,0,5,5,10
+Flexible split refined,Miller,12B,0,0,5,5
+Flexible split refined,Miller,13A,0,0,5,5
+Flexible split refined,Miller,13B,0,5,5,10
+Flexible split refined,Miller,15A,0,0,5,5
+Flexible split refined,Miller,15B,0,0,5,5
+Flexible split refined,Miller,18A,0,0,5,5
+Flexible split refined,Miller,18B,0,5,10,15
+Flexible split refined,Soffer,3B,0,0,5,5

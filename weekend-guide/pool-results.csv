@@ -1,0 +1,121 @@
+Scenario,Strategy,Weekends,Profit %,Average net,Median net,Lose $100 %,Lose $50 or more %,10th percentile net,90th percentile net
+Base,Original,300000,48.485,11.23,-2.77,4.725,22.706,-76.39,114.65
+Base,free,300000,52.933,12.04,3.86,2.771,13.634,-58.1,90.71
+Base,equal,300000,51.401,10.0,1.84,1.21,13.322,-56.88,86.12
+Base,wps,300000,49.412,10.17,-1.03,3.677,20.825,-72.87,105.05
+Base,Single market,300000,52.47,9.46,2.44,0.259,6.188,-42.09,68.72
+Base,Split markets,300000,54.491,13.66,5.91,2.894,12.374,-55.25,90.79
+Base,Two days,300000,51.761,8.62,2.0,0.381,9.217,-48.37,72.8
+Base,Flexible split,300000,53.034,10.56,3.02,0.153,5.723,-41.07,70.79
+Base,Split markets refined,300000,54.491,13.66,5.91,2.894,12.374,-55.25,90.79
+Base,Two days refined,300000,52.297,10.28,2.65,0.381,9.51,-48.99,78.01
+Base,wps refined,300000,50.039,9.94,0.06,2.248,18.077,-66.54,97.48
+Base,Flexible split refined,300000,54.433,13.11,5.16,0.633,9.229,-48.23,83.81
+Diffuse,Original,99792,61.768,44.19,28.99,4.683,17.92,-72.29,178.02
+Diffuse,free,99792,63.057,28.96,21.36,2.708,11.357,-53.67,118.97
+Diffuse,equal,99792,65.215,32.2,24.71,1.187,9.822,-49.53,120.94
+Diffuse,wps,99792,61.839,37.0,25.27,3.667,16.483,-68.99,154.42
+Diffuse,Single market,99792,61.718,18.28,12.47,0.272,5.08,-37.4,80.55
+Diffuse,Split markets,99792,64.973,30.97,24.28,2.866,10.107,-50.32,119.06
+Diffuse,Two days,99792,63.993,23.66,17.43,0.372,6.52,-40.77,94.69
+Diffuse,Flexible split,99792,64.089,21.79,15.46,0.159,4.357,-35.09,85.88
+Diffuse,Split markets refined,99792,64.973,30.97,24.28,2.866,10.107,-50.32,119.06
+Diffuse,Two days refined,99792,65.296,28.13,20.69,0.372,6.656,-41.14,105.69
+Diffuse,wps refined,99792,63.172,34.72,24.95,2.242,13.948,-61.28,140.1
+Diffuse,Flexible split refined,99792,65.706,30.25,23.15,0.627,7.898,-44.17,112.33
+Proportional,Original,100123,47.503,3.37,-4.41,4.679,23.066,-77.15,92.12
+Proportional,free,100123,51.046,6.83,1.25,2.789,14.075,-58.76,76.4
+Proportional,equal,100123,49.406,4.4,-0.64,1.212,13.639,-57.35,71.18
+Proportional,wps,100123,48.098,3.75,-3.05,3.675,21.111,-73.28,87.17
+Proportional,Single market,100123,49.98,6.23,-0.01,0.248,6.338,-42.68,60.97
+Proportional,Split markets,100123,52.78,8.41,3.32,2.856,12.555,-55.39,76.51
+Proportional,Two days,100123,49.57,4.7,-0.48,0.369,9.573,-49.04,62.75
+Proportional,Flexible split,100123,50.493,6.86,0.47,0.15,5.994,-41.75,61.58
+Proportional,Split markets refined,100123,52.78,8.41,3.32,2.856,12.555,-55.39,76.51
+Proportional,Two days refined,100123,50.091,5.54,0.11,0.369,9.908,-49.78,65.64
+Proportional,wps refined,100123,48.41,3.84,-2.22,2.231,18.339,-66.63,80.18
+Proportional,Flexible split refined,100123,52.858,8.37,2.98,0.637,9.488,-48.83,70.13
+Favorite heavy,Original,100085,36.224,-13.76,-19.33,4.812,27.119,-78.87,56.18
+Favorite heavy,free,100085,44.727,0.39,-6.2,2.816,15.464,-60.6,66.73
+Favorite heavy,equal,100085,39.624,-6.54,-11.53,1.23,16.494,-61.12,52.12
+Favorite heavy,wps,100085,38.337,-10.15,-16.01,3.688,24.869,-75.25,60.5
+Favorite heavy,Single market,100085,45.74,3.9,-4.06,0.257,7.143,-44.83,60.94
+Favorite heavy,Split markets,100085,45.75,1.63,-4.85,2.96,14.455,-58.1,66.21
+Favorite heavy,Two days,100085,41.758,-2.44,-8.29,0.402,11.551,-52.65,53.33
+Favorite heavy,Flexible split,100085,44.552,3.06,-5.0,0.151,6.815,-44.39,58.81
+Favorite heavy,Split markets refined,100085,45.75,1.63,-4.85,2.96,14.455,-58.1,66.21
+Favorite heavy,Two days refined,100085,41.543,-2.78,-8.55,0.402,11.958,-53.34,53.53
+Favorite heavy,wps refined,100085,38.573,-8.68,-14.5,2.27,21.932,-69.86,57.59
+Favorite heavy,Flexible split refined,100085,44.768,0.75,-5.2,0.633,10.295,-50.58,57.01
+Zero take,Original,300000,56.761,30.66,13.94,4.725,18.968,-72.57,152.81
+Zero take,free,300000,64.1,31.92,22.21,2.771,10.44,-51.24,125.08
+Zero take,equal,300000,62.808,29.42,19.62,1.21,9.934,-49.78,119.69
+Zero take,wps,300000,58.283,29.52,16.06,3.677,17.138,-68.33,141.78
+Zero take,Single market,300000,67.995,29.22,20.94,0.259,3.921,-32.22,99.58
+Zero take,Split markets,300000,65.689,33.82,24.71,2.894,9.317,-47.98,125.16
+Zero take,Two days,300000,65.354,28.0,20.05,0.381,6.268,-39.83,104.35
+Zero take,Flexible split,300000,68.566,30.41,21.45,0.153,3.492,-31.01,102.0
+Zero take,Split markets refined,300000,65.689,33.82,24.71,2.894,9.317,-47.98,125.16
+Zero take,Two days refined,300000,65.511,30.0,20.9,0.381,6.514,-40.42,110.65
+Zero take,wps refined,300000,59.809,29.26,17.44,2.248,14.406,-61.0,132.9
+Zero take,Flexible split refined,300000,67.149,33.26,23.84,0.633,6.417,-39.52,117.17
+20% take,Original,300000,45.113,4.76,-8.34,4.725,24.324,-77.67,101.93
+20% take,free,300000,48.23,5.41,-2.25,2.771,15.07,-60.38,79.22
+20% take,equal,300000,46.704,3.53,-4.09,1.21,14.897,-59.25,74.93
+20% take,wps,300000,45.789,3.72,-6.74,3.677,22.429,-74.37,92.84
+20% take,Single market,300000,45.963,2.87,-3.75,0.259,7.46,-45.4,58.44
+20% take,Split markets,300000,49.718,6.93,-0.34,2.894,13.819,-57.68,79.33
+20% take,Two days,300000,46.161,2.17,-4.02,0.381,10.671,-51.23,62.28
+20% take,Flexible split,300000,46.725,3.94,-3.14,0.153,6.958,-44.43,60.42
+20% take,Split markets refined,300000,49.718,6.93,-0.34,2.894,13.819,-57.68,79.33
+20% take,Two days refined,300000,46.935,3.7,-3.43,0.381,11.006,-51.84,67.2
+20% take,wps refined,300000,46.032,3.5,-5.71,2.248,19.662,-68.39,85.68
+20% take,Flexible split refined,300000,49.084,6.39,-1.07,0.633,10.58,-51.13,72.69
+Small pools,Original,90000,51.024,15.88,1.85,4.926,21.628,-76.21,122.29
+Small pools,free,90000,54.863,14.69,6.57,2.75,12.387,-55.75,94.92
+Small pools,equal,90000,54.962,14.94,6.89,1.276,12.214,-55.18,94.2
+Small pools,wps,90000,51.64,13.67,2.97,3.689,19.953,-72.09,110.21
+Small pools,Single market,90000,53.393,8.41,3.42,0.25,5.127,-39.44,63.93
+Small pools,Split markets,90000,56.939,17.52,9.22,2.868,11.232,-52.97,99.19
+Small pools,Two days,90000,55.162,11.28,5.92,0.426,8.134,-45.8,75.47
+Small pools,Flexible split,90000,55.259,11.24,5.49,0.149,4.812,-38.79,69.63
+Small pools,Split markets refined,90000,56.939,17.52,9.22,2.868,11.232,-52.97,99.19
+Small pools,Two days refined,90000,56.646,14.8,8.07,0.426,8.414,-46.37,84.37
+Small pools,wps refined,90000,52.743,13.62,4.45,2.34,17.247,-65.67,102.17
+Small pools,Flexible split refined,90000,57.197,15.3,8.51,0.616,8.013,-45.39,84.03
+Large pools,Original,90000,47.671,9.32,-4.1,4.813,22.909,-76.2,109.74
+Large pools,free,90000,52.101,9.83,2.91,2.75,13.753,-58.24,85.64
+Large pools,equal,90000,50.083,7.23,0.12,1.248,13.49,-57.21,79.52
+Large pools,wps,90000,48.743,8.55,-2.09,3.729,21.032,-72.65,101.06
+Large pools,Single market,90000,51.564,7.33,1.59,0.25,6.378,-42.53,62.94
+Large pools,Split markets,90000,53.719,11.04,5.05,2.868,12.588,-55.53,85.08
+Large pools,Two days,90000,50.42,6.01,0.45,0.389,9.453,-48.91,66.79
+Large pools,Flexible split,90000,51.852,7.62,1.83,0.128,6.016,-41.84,62.66
+Large pools,Split markets refined,90000,53.719,11.04,5.05,2.868,12.588,-55.53,85.08
+Large pools,Two days refined,90000,50.608,6.93,0.67,0.389,9.849,-49.66,70.44
+Large pools,wps refined,90000,49.347,7.97,-0.96,2.272,18.432,-67.06,93.0
+Large pools,Flexible split refined,90000,53.158,10.43,3.61,0.606,9.482,-48.82,76.97
+Unverified indexes worse by 3,Original,90000,42.319,0.61,-13.24,5.476,26.588,-79.4,96.36
+Unverified indexes worse by 3,free,90000,49.6,7.16,-0.53,3.718,16.326,-63.02,85.24
+Unverified indexes worse by 3,equal,90000,45.25,1.92,-6.3,1.718,17.396,-63.45,76.73
+Unverified indexes worse by 3,wps,90000,44.202,1.23,-9.69,5.139,25.077,-78.56,92.07
+Unverified indexes worse by 3,Single market,90000,56.719,14.09,6.56,0.211,5.08,-38.86,75.65
+Unverified indexes worse by 3,Split markets,90000,52.411,10.7,3.22,3.427,13.978,-58.39,87.77
+Unverified indexes worse by 3,Two days,90000,47.291,3.65,-3.03,0.609,11.651,-53.0,67.78
+Unverified indexes worse by 3,Flexible split,90000,52.978,11.04,3.04,0.138,5.782,-41.07,72.54
+Unverified indexes worse by 3,Split markets refined,90000,52.411,10.7,3.22,3.427,13.978,-58.39,87.77
+Unverified indexes worse by 3,Two days refined,90000,47.263,4.29,-3.06,0.609,12.13,-53.83,70.5
+Unverified indexes worse by 3,wps refined,90000,46.5,4.22,-5.57,3.066,21.269,-71.65,90.37
+Unverified indexes worse by 3,Flexible split refined,90000,52.264,10.66,2.71,0.712,10.476,-51.06,81.44
+Exact probability shares,Original,90000,37.352,-14.81,-16.2,4.764,26.257,-78.63,51.86
+Exact probability shares,free,90000,33.264,-17.25,-14.62,2.75,15.188,-61.72,21.18
+Exact probability shares,equal,90000,32.932,-15.83,-15.07,1.149,16.033,-61.27,27.4
+Exact probability shares,wps,90000,35.933,-15.84,-16.69,3.643,23.733,-75.05,42.43
+Exact probability shares,Single market,90000,22.723,-16.65,-11.62,0.25,6.131,-40.5,5.82
+Exact probability shares,Split markets,90000,41.349,-16.09,-5.56,2.868,9.672,-49.36,17.45
+Exact probability shares,Two days,90000,28.076,-16.36,-14.6,0.4,11.816,-52.44,17.15
+Exact probability shares,Flexible split,90000,24.002,-15.92,-13.82,0.149,5.753,-43.42,9.05
+Exact probability shares,Split markets refined,90000,41.349,-16.09,-5.56,2.868,9.672,-49.36,17.45
+Exact probability shares,Two days refined,90000,28.619,-16.37,-15.36,0.4,11.408,-52.75,18.29
+Exact probability shares,wps refined,90000,34.489,-15.61,-14.77,2.339,21.353,-70.3,36.91
+Exact probability shares,Flexible split refined,90000,29.924,-15.75,-14.42,0.596,9.952,-49.95,17.4
