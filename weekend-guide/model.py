@@ -22,6 +22,8 @@ def simulate(v,n):
  out/=n
  assert np.allclose(out[:,:,2:].sum(1),[1,2,3])
  if v==0:
+  with open('low-scores.json','w') as f:
+   json.dump([dict(tie=ties[d]/n,median=int(np.searchsorted(hist[d].cumsum()/n,.5)),prob={int(i):x/n for i,x in enumerate(hist[d]) if x}) for d in range(2)],f,indent=2)
   print('repeat',repeat/n)
   for d in range(2):print('ties',ties[d]/n,'low',np.searchsorted(hist[d].cumsum()/n,[.1,.5,.9]),'mean',mu[d].mean())
  return out

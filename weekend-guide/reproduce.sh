@@ -8,4 +8,5 @@ python3 grid.py
 python3 refine.py
 python3 testcards.py
 python3 smooth.py
+python3 holes.py
 python3 guide.py
