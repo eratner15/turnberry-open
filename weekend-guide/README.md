@@ -28,4 +28,6 @@ The Holes tab uses cards and anonymous team tee sequences in courses.json. The m
 
 The table uses exact marginal probabilities across drive assignments. A separate 50,000-round simulation per course estimates win rates using independent hole draws and random tiebreaks. It tests sensitivity to the score distribution while leaving the primary rankings and betting search intact. Differences of a few tenths of a percentage point can be simulation noise.
 
-Run `node check-guide.cjs` for 50 view combinations and local scenario tests.
+Run `node check-guide.cjs` for 60 view combinations and local scenario tests.
+
+Compare teams uses the primary score model, summing the independent rounded normal score probabilities for each pair. The middle segment retains ties. These two-team odds differ from the full-field win probabilities. Pool analysis compares all five tickets across six precomputed pool scenarios. Shared URLs preserve both teams and the selected pool scenario. Local stroke edits remain private.

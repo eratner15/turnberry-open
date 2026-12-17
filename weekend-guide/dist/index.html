@@ -89,12 +89,56 @@ footer a{color:inherit}
 .course .prices div{background:#23584b;color:white}
 .holes .box .prices{grid-template-columns:1fr 1fr}
 @media(min-width:901px){.holes .cards{position:static}}
+.tools,.pairpick,.race{display:flex;align-items:center;gap:12px}
+#compare,.pairpick select{color:#075541;background:#fff;border-color:#a7c2b3}
+#compare:hover,.portfolio button:hover{background:#e1eee5;color:#124432}
+.seg button.active:hover{color:white}
+.pairpick{justify-content:center;font:italic 24px Georgia;margin-bottom:16px}
+.pairpick select{font:normal 23px Georgia;padding:9px 25px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.matchup h3{text-align:center;font-size:32px}
+.pairline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;border-top:1px solid #dde7df;padding:12px 0}
+.pairline :first-child{text-align:left;color:#07624b}
+.pairline :last-child{text-align:right;color:#355884}
+.pairline span{font-size:14px;color:#47655b}
+.labels{border:none;margin-top:12px;font-size:15px}
+.labels b:nth-child(2){color:#936312}
+.race{gap:2px;border-radius:6px;overflow:hidden;margin:0 0 18px}
+.race i{height:14px;background:#15765c}.race i:nth-child(2){background:#e4b347}.race i:last-child{background:#476b97}
+.portfolio{margin-bottom:24px}.portfolio h3{font-size:30px}
+.portfolio button{padding:6px 0;border:0;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.portfolio .current td{background:#ebf4e9}.portfolio td:first-child{padding-left:9px}
+.portfolio td{padding-block:8px;font-weight:600}
+@media(max-width:790px){
+.duo{grid-template-columns:1fr}.tools{flex-wrap:wrap-reverse;gap:8px}
+.tools .seg{order:-1}.tools button{font-size:13px;padding:10px}
+.portfolio{padding:15px 10px}.portfolio th,.portfolio td,.portfolio button{font-size:12px;letter-spacing:0;text-transform:none;padding:9px 2px;white-space:normal}
+.portfolio table{table-layout:fixed}.portfolio th:first-child{width:26%}.portfolio td:first-child{padding-left:2px}
+.portfolio td{overflow-wrap:anywhere}.portfolio select{max-width:100%}
+.labels{font-size:13px}.pairline{gap:4px}
+.scoregrid:not(.holes) .cards{grid-row:auto}
+}
+.credit{position:absolute;right:3%;bottom:16px;padding:5px 12px;border-radius:20px;background:#06271ec9;color:white;font-size:12px;letter-spacing:.45px}
+.leaders{display:grid;grid-template-columns:repeat(3,1fr) .82fr;background:#e5eee5;padding:16px 0;border-radius:14px;margin-bottom:14px}
+.leaders div{padding-left:clamp(14px,2.5vw,36px);border-left:1px solid #bfd4c6}
+.leaders div:first-child{border:none}
+.leaders small{display:block;text-transform:uppercase;letter-spacing:1px;font-weight:bold;font-size:12px;color:#406154}
+.leaders strong{font:30px Georgia;letter-spacing:-1px}
+.leaders span{font-size:14px;margin-left:9px;color:#12644d}
+@media(max-width:830px){.leaders strong{font-size:25px}.leaders span{font-size:13px}}
+@media(max-width:690px){
+.leaders{grid-template-columns:1fr 1fr;row-gap:12px;padding:12px 0}.leaders div:nth-child(3){border:0}
+.leaders div{padding-left:12px}.leaders small{letter-spacing:.6px}.leaders span{margin-left:5px}
+.credit{bottom:9px}.lead{gap:10px}.tools{width:100%;justify-content:space-between;gap:4px}
+.tools button{padding:9px;font-size:12px}.tools .seg{gap:0}
+}
+@media print{.credit,#compare{display:none}}
 
 </style>
 <header><b><svg width="28" height="34" viewBox="0 0 28 34" aria-hidden="true"><ellipse cx="14" cy="29" rx="13" ry="4" fill="#197663"/><path d="M10 29V1" stroke="#153f36" stroke-width="2"/><path d="M11 1L28 7L11 13Z" fill="#cf722f"/><circle cx="19" cy="25" r="3" fill="#c3cfa9"/></svg>Weekend Guide</b><nav><span id="notice" role="status"></span><button id="share">Share guide</button></nav></header>
 <div class="hero">
 <img class="art" id="heroPhoto" referrerpolicy="no-referrer" alt="Miller, hole 18" src="https://marriott.scene7.com/is/image/marriotts7prod/miajt-miller-6393:Classic-Hor?wid=1336&amp;fit=constrain">
-<div class="intro"><div class="tag">Aventura, Florida &nbsp; · &nbsp; Dec 18–19, 2026</div><h1>Turnberry <span>Open</span></h1><p>24 teams &nbsp; / &nbsp; 36 holes &nbsp; / &nbsp; Three-person scramble</p></div></div>
+<span class="credit" id="caption"></span><div class="intro"><div class="tag">Aventura, Florida &nbsp; · &nbsp; Dec 18–19, 2026</div><h1>Turnberry <span>Open</span></h1><p>24 teams &nbsp; / &nbsp; 36 holes &nbsp; / &nbsp; Three-person scramble</p></div></div>
 <main><div class="tabs" id="views"><button>Rankings</button><button>Holes</button><button>Betting card</button><button>Pool analysis</button><button>Simulate</button></div><section id="content"></section>
 <details><summary>How the model works</summary><p>The forecast uses the 72 indexes published at betwaggle.com/tbopen, the two scorecards and the 2024 Open results. Private edits saved in a visitor’s browser are excluded. These projections come from our own simulation and may differ from BetWaggle’s rankings. Individual indexes are adjusted for rating and slope. We weight players by index order at 55%, 30% and 15%, with a penalty for required drives from the second and third players. The drive quotas are seven, six and five. The event uses gross scores.</p><p>One million simulated weekends share team strength across both days. All 72 names, team assignments and tees match the Friday tee sheet. The field source lists 63 club-linked entries, five uncertain identity matches and four estimates. The nine flagged ratings are marked in Rankings. All handicap inputs remain provisional until confirmed with GHIN. The model includes extra uncertainty for these nine entries. The sensitivity tests recalculate player order, tee adjustments and drive penalties at each alternate index. Ties use random tiebreaks. Saturday assumes the same teams and tees, identified by Friday’s starting holes. The forecast includes no live scores.</p><p>We tested $100 tickets in $5 increments on 300,000 fresh simulated weekends. Outside money averages $1,500 to win, $900 to place and $600 to show each day. Three equally weighted scenarios vary how strongly the crowd favors high-ranked teams. Friday scores influence Saturday betting. Our own stakes affect payouts.</p><p>We assume a 15% deduction. Winning stakes are returned and the remaining profit splits equally among backed winning teams, then proportionally among tickets on each team. Actual pools, fees and settlement rules are unknown. The best results apply only to the allocations and assumptions tested.</p></details>
 </main><footer><a href="https://www.marriott.com/en-us/hotels/miajt-jw-marriott-miami-turnberry-resort-and-spa/photos/">Photography · JW Marriott Miami Turnberry</a> Independent guide · Simulated results <button onclick="window.print()">Print this view</button></footer>
@@ -186,11 +230,84 @@ function holeView(){
  <p class="note">This comparison varies scoring by hole independently, with random tiebreaks. It leaves the betting card unchanged. Hole effects are estimates without player shot histories or measured hazard penalties.</p></div></div></div>`
 }
 
+// Pairwise gross scores use the same marginal distribution as model.py.
+// Independent team draws allow a direct sum over rounded score bands.
+function distribution(id,d){
+ const i=model.ids.indexOf(id),m=model.mu[d][i]
+ const sd=Math.hypot(1.2,3*model.diff[d][i],d?2.25:1.8)
+ function cdf(score){
+  const z=(score-m)/sd,t=1/(1+.2316419*Math.abs(z))
+  const tail=.3989422804014327*Math.exp(-z*z/2)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))))
+  return z<0?tail:1-tail
+ }
+ return Array.from({length:91},(_,k)=>cdf(k+25.5)-cdf(k+24.5))
+}
+function match(a,b,d){
+ const A=distribution(a,d),B=distribution(b,d)
+ const tied=sum(A.map((v,i)=>v*B[i]))
+ const ahead=sum(A.map((v,i)=>v*sum(B.slice(i+1))))
+ return [ahead,tied,1-ahead-tied]
+}
+function other(id){return id==='18B'?'3B':'18B'}
+function comparePanel(){
+ const ids=[selected,rival]
+ const picker=i=>`<select aria-label="${i?'Second':'First'} team" id="pair${i}">${options(ids[i]).replace('<option >'+ids[1-i]+'<','<option disabled>'+ids[1-i]+'<')}</select>`
+ const panel=days.map((name,d)=>{
+  const odds=match(...ids,d)
+  const rows=ids.map(id=>field[d].find(r=>r[0]===id))
+  const line=(label,get)=>`<div class="pairline"><b>${get(rows[0])}</b><span>${label}</span><b>${get(rows[1])}</b></div>`
+  return `<article class="box matchup"><h3>${name}</h3><div class="pairline labels">${[selected,'Tie',rival].map((id,i)=>'<b>'+id+' '+pct(100*odds[i])+'</b>').join('')}</div>
+   <div class="race">${odds.map(p=>'<i style="flex:'+p+'"></i>').join('')}</div>
+   ${line('Avg gross',r=>r[1].toFixed(2))}
+   ${line('Tee cost vs blue',r=>signed(summary.teeEffect[d][model.ids.indexOf(r[0])]))}
+   ${line('Field win',r=>pct(100*r[2]))}
+   ${line('Top three',r=>pct(100*r[4]))}
+   ${line('Hole model win',r=>pct(100*holes[d].win[r[0]]))}
+   ${line('Win break-even',r=>cash(1/r[2]))}</article>`
+ }).join('')
+ return `<div class="pairpick">${picker(0)}<span>vs</span>${picker(1)}</div>
+ <p class="sub">The bars show who shoots lower, with ties in gold. Field percentages include all 24 teams and a random tiebreak. Negative tee costs mean strokes saved.</p>
+ <div class="duo">${panel}</div><p class="note">${ids.map(id=>id+' · '+(flags[id]==='estimated'?'Estimated index':flags[id]?'Uncertain player match':'All three club-linked')).join(' &nbsp; / &nbsp; ')}</p>`
+}
+function compareTickets(){
+ const cases=['Base','Diffuse','Favorite heavy','Exact probability shares','Small pools','20% take']
+ const labels=['Base pools','Widely spread bets','Heavy favorite backing','Exact probability shares','Smaller pools','20% fee']
+ return `<div class="box portfolio"><div class="flex"><h3>Compare $100 tickets</h3><select id="market" aria-label="Pool scenario">${cases.map((k,i)=>'<option '+(market===i?'selected':'')+'>'+labels[i]+'</option>').join('')}</select></div>
+ <p class="note">Select a ticket to see its bets. Profit means returning more than $100. Loss columns include the stake.</p>
+ <table><thead><tr><th>Ticket</th><th>Profit</th><th>Mean net</th><th>Lose $50+</th><th>Lose $100</th></tr></thead><tbody>
+ ${names.map((name,i)=>{
+  const [p,net,,all,half]=stats[i][cases[market]]
+  return `<tr class="${i===plan?'current':''}"><td><button data-ticket="${i}">${name}</button></td><td>${pct(p)}</td><td class="${net<0?'cost':'gain'}">${cash(net)}</td><td>${pct(half)}</td><td>${all.toFixed(2)}%</td></tr>`
+ }).join('')}</tbody></table>
+ <p class="note">This scenario affects only this comparison. The cards below show the base case and individual sensitivity tests.</p></div>`
+}
+function bindExtras(){
+ for(const i of [0,1]){
+  const el=$('pair'+i)
+  if(el)el.onchange=e=>{if(i)rival=e.target.value;else selected=e.target.value;draw();$('pair'+i).focus()}
+ }
+ if($('compare'))$('compare').onclick=()=>{view=view===5?1:5;draw()}
+ if($('market'))$('market').onchange=e=>{market=e.target.selectedIndex;draw();$('market').focus()}
+ document.querySelectorAll('[data-ticket]').forEach(el=>el.onclick=()=>{
+  plan=+el.dataset.ticket;view=0;day=0;draw();$('content').scrollIntoView()
+ })
+}
+function leaders(){
+ const [first,second]=field[day]
+ const lead=(team,label)=>`<div><small>${label}</small><strong>${team[0]}${stamp(team[0])}</strong><span>${pct(team[2]*100)} win</span></div>`
+ return `<div class="leaders">${lead(first,'Favorite')}${lead(second,'Challenger')}<div><small>Median low</small><strong>${low[day].median}</strong><span>${low[day].median-70} vs par</span></div><div><small>Tie for low</small><strong>${pct(low[day].tie*100)}</strong></div></div>
+ <p class="sub">Select a team for tee effects and break-even payouts. Win uses a random tiebreak. Place covers the top two and show the top three.</p>`
+}
+
 const $=id=>document.getElementById(id),names=['Balanced weekend','Friday only','Friday $95 / Saturday $5','All three pools','Original five teams'],days=['Miller','Soffer'],pct=x=>x.toFixed(1)+'%',cash=x=>(x<0?'−':'')+'$'+Math.abs(x).toFixed(2),sum=a=>a.reduce((s,v)=>s+v,0)
-let [view,plan,day]=[0,1,2].map((i)=>Math.min([4,4,1][i],Math.max(0,parseInt(location.hash.slice(1).split('-')[i])||0)))
+let [view,plan,day]=[0,1,2].map((i)=>Math.min([5,4,1][i],Math.max(0,parseInt(location.hash.slice(1).split('-')[i])||0)))
 if(!location.hash)view=1
 const requested=location.hash.split('-')[3];if(model.ids.includes(requested))selected=requested
+let rival=location.hash.split('-')[4],market=Math.min(5,Math.max(0,parseInt(location.hash.split('-')[5])||0))
 function draw(){
+ if(!model.ids.includes(rival)||rival===selected)rival=other(selected)
+ const compare='<button id="compare">'+(view===5?'← Rankings':'Compare teams ↗')+'</button>'
+ if($('caption'))$('caption').textContent=day?'Soffer  /  Holes 15 & 18':'Miller  /  Hole 18'
  const photo=$('heroPhoto')
  if(photo && photo.src!==photos[day][0]){
    photo.src=photos[day][0]
@@ -213,20 +330,22 @@ function draw(){
  const split='<div class="segment">'+total.map((v,i)=>v?'<i style="flex:'+v+';background:'+colors[i]+'"></i>':'').join('')+'</div><div class="key">'+total.map((v,i)=>'<span><i style="background:'+colors[i]+'"></i>'+['Win','Place','Show'][i]+' $'+v+'</span>').join('')+'</div>'
  html=head('The $100 ticket',chooser)+'<p class="sub">'+['Split the bankroll evenly. Friday adds two place bets on the favorites. Saturday spreads $50 across ten teams to show.','The highest estimated profit probability among the tickets tested. The entire $100 is at risk on Miller.','Keep $5 for a Saturday show bet on 3B. The estimated profit probability is nearly tied with Friday only.','Spend $50 per day with at least one bet in each market.','Cover five teams per day, with win bets on 3B and 18B.'][plan]+'</p><div class="grid"><div class="box"><div class="flex">'+seg+'<h3>$'+sum(total)+'</h3></div>'+(body?split+'<p class="note">Percentages show each ticket’s chance of cashing.</p><table><thead><tr><th>Team</th><th>Win</th><th>Place</th><th>Show</th><th>Total</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td>Total</td>'+cells([...total,sum(total)])+'</tr></tfoot></table>':'<p>No Saturday bets for this strategy.</p>')+'<p class="note">Win pays for first, place for the top two and show for the top three. Team IDs follow Friday’s starting holes.</p></div><div class="cards">'+box+stress+warning+'</div></div>'
  }else if(view===1){
- html=head('Power rankings',seg)+'<p class="sub">Select a team for its tee advantage and break-even returns. Win uses a random tiebreak. Place covers the top two and show covers the top three.</p>'+ranking()
+ html=head('Power rankings','<div class="tools">'+compare+seg+'</div>')+leaders()+ranking()
+ }else if(view===5){
+ html=head('Compare teams',compare)+comparePanel()
  }else if(view===4){
  html=head('Hole by hole',seg)+holeView()
  }else if(view===3){
  html=head('Simulate a round',seg)+scenario()
  }else{
- html=head('Pool analysis',chooser)+'<p class="sub">Each bar shows the chance of finishing ahead on $100. Changes in crowd behavior can erase an apparent advantage.</p><div class="grid"><div class="cards"><div class="box"><h3>How the crowd bets</h3><p></p>'+['Diffuse','Proportional','Favorite heavy','Exact probability shares'].map((key,i)=>bars(['Widely spread','Rankings with random variation','Heavy favorite backing','Exact probability shares'][i],s[key][0])).join('')+'</div><div class="box"><h3>Fees and pool size</h3><p></p>'+['Zero take','Base','20% take','Small pools','Large pools'].map((key,i)=>bars(['No fee','15% fee','20% fee','40% of usual pool size','Double pool size'][i],s[key][0])).join('')+'</div><div class="box"><h3>All strategies</h3><p></p>'+names.map((n,i)=>bars(n,stats[i].Base[0])).join('')+'</div></div><div class="cards">'+box+stress+warning+'</div></div>'
+ html=head('Pool analysis',chooser)+'<p class="sub">Friday only and the $95 / $5 split are within 0.1 percentage point in the base case. Try exact probability shares to see what changes when the crowd prices every team accurately.</p>'+compareTickets()+'<div class="grid"><div class="cards"><div class="box"><h3>How the crowd bets</h3><p></p>'+['Diffuse','Proportional','Favorite heavy','Exact probability shares'].map((key,i)=>bars(['Widely spread','Rankings with random variation','Heavy favorite backing','Exact probability shares'][i],s[key][0])).join('')+'</div><div class="box"><h3>Fees and pool size</h3><p></p>'+['Zero take','Base','20% take','Small pools','Large pools'].map((key,i)=>bars(['No fee','15% fee','20% fee','40% of usual pool size','Double pool size'][i],s[key][0])).join('')+'</div></div><div class="cards">'+box+stress+warning+'</div></div>'
  }
  $('content').innerHTML=html+'<p class="note">Source · BetWaggle published field, Dec 17. All 72 indexes included. Five uncertain matches and four estimates. No independent GHIN check. Actual bets can lose the full stake.</p>'
- Array.from($('views').children).forEach((el,j)=>{let i=[1,4,0,2,3][j];el.className=i===view?'active':'';el.setAttribute('aria-pressed',i===view);el.onclick=()=>{view=i;draw()}})
+ Array.from($('views').children).forEach((el,j)=>{let i=[1,4,0,2,3][j];el.className=i===(view===5?1:view)?'active':'';el.setAttribute('aria-pressed',i===(view===5?1:view));el.onclick=()=>{if(i===3)draftTeam=selected;view=i;draw()}})
  document.querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>{day=+el.dataset.d;outcome=null;draw()})
  if($('plan'))$('plan').onchange=e=>{plan=e.target.selectedIndex;draw()}
- wire()
- try{history.replaceState(null,'','#'+[view,plan,day,selected].join('-'))}catch{}
+ wire();bindExtras()
+ try{history.replaceState(null,'','#'+[view,plan,day,selected,rival,market].join('-'))}catch{}
 }
 draw()
 $('share').onclick=async()=>{if(location.protocol==='file:'){window.print();return}try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);$('notice').textContent='Link copied';setTimeout(()=>$('notice').textContent='',3000)}}catch(e){if(e.name!=='AbortError')prompt('Copy the guide link',location.href)}}

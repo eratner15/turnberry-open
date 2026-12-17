@@ -82,3 +82,47 @@ footer a{color:inherit}
 .course .prices div{background:#23584b;color:white}
 .holes .box .prices{grid-template-columns:1fr 1fr}
 @media(min-width:901px){.holes .cards{position:static}}
+.tools,.pairpick,.race{display:flex;align-items:center;gap:12px}
+#compare,.pairpick select{color:#075541;background:#fff;border-color:#a7c2b3}
+#compare:hover,.portfolio button:hover{background:#e1eee5;color:#124432}
+.seg button.active:hover{color:white}
+.pairpick{justify-content:center;font:italic 24px Georgia;margin-bottom:16px}
+.pairpick select{font:normal 23px Georgia;padding:9px 25px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.matchup h3{text-align:center;font-size:32px}
+.pairline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;border-top:1px solid #dde7df;padding:12px 0}
+.pairline :first-child{text-align:left;color:#07624b}
+.pairline :last-child{text-align:right;color:#355884}
+.pairline span{font-size:14px;color:#47655b}
+.labels{border:none;margin-top:12px;font-size:15px}
+.labels b:nth-child(2){color:#936312}
+.race{gap:2px;border-radius:6px;overflow:hidden;margin:0 0 18px}
+.race i{height:14px;background:#15765c}.race i:nth-child(2){background:#e4b347}.race i:last-child{background:#476b97}
+.portfolio{margin-bottom:24px}.portfolio h3{font-size:30px}
+.portfolio button{padding:6px 0;border:0;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.portfolio .current td{background:#ebf4e9}.portfolio td:first-child{padding-left:9px}
+.portfolio td{padding-block:8px;font-weight:600}
+@media(max-width:790px){
+.duo{grid-template-columns:1fr}.tools{flex-wrap:wrap-reverse;gap:8px}
+.tools .seg{order:-1}.tools button{font-size:13px;padding:10px}
+.portfolio{padding:15px 10px}.portfolio th,.portfolio td,.portfolio button{font-size:12px;letter-spacing:0;text-transform:none;padding:9px 2px;white-space:normal}
+.portfolio table{table-layout:fixed}.portfolio th:first-child{width:26%}.portfolio td:first-child{padding-left:2px}
+.portfolio td{overflow-wrap:anywhere}.portfolio select{max-width:100%}
+.labels{font-size:13px}.pairline{gap:4px}
+.scoregrid:not(.holes) .cards{grid-row:auto}
+}
+.credit{position:absolute;right:3%;bottom:16px;padding:5px 12px;border-radius:20px;background:#06271ec9;color:white;font-size:12px;letter-spacing:.45px}
+.leaders{display:grid;grid-template-columns:repeat(3,1fr) .82fr;background:#e5eee5;padding:16px 0;border-radius:14px;margin-bottom:14px}
+.leaders div{padding-left:clamp(14px,2.5vw,36px);border-left:1px solid #bfd4c6}
+.leaders div:first-child{border:none}
+.leaders small{display:block;text-transform:uppercase;letter-spacing:1px;font-weight:bold;font-size:12px;color:#406154}
+.leaders strong{font:30px Georgia;letter-spacing:-1px}
+.leaders span{font-size:14px;margin-left:9px;color:#12644d}
+@media(max-width:830px){.leaders strong{font-size:25px}.leaders span{font-size:13px}}
+@media(max-width:690px){
+.leaders{grid-template-columns:1fr 1fr;row-gap:12px;padding:12px 0}.leaders div:nth-child(3){border:0}
+.leaders div{padding-left:12px}.leaders small{letter-spacing:.6px}.leaders span{margin-left:5px}
+.credit{bottom:9px}.lead{gap:10px}.tools{width:100%;justify-content:space-between;gap:4px}
+.tools button{padding:9px;font-size:12px}.tools .seg{gap:0}
+}
+@media print{.credit,#compare{display:none}}

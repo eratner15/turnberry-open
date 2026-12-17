@@ -84,3 +84,72 @@ function holeView(){
  <p class="note">50,000 rounds per course shuffle seven, six and five drives across the holes, assuming A, B and C follow handicap order. Par, length and stroke index shape scoring chances. Each team keeps its projected round average.</p>
  <p class="note">This comparison varies scoring by hole independently, with random tiebreaks. It leaves the betting card unchanged. Hole effects are estimates without player shot histories or measured hazard penalties.</p></div></div></div>`
 }
+
+// Pairwise gross scores use the same marginal distribution as model.py.
+// Independent team draws allow a direct sum over rounded score bands.
+function distribution(id,d){
+ const i=model.ids.indexOf(id),m=model.mu[d][i]
+ const sd=Math.hypot(1.2,3*model.diff[d][i],d?2.25:1.8)
+ function cdf(score){
+  const z=(score-m)/sd,t=1/(1+.2316419*Math.abs(z))
+  const tail=.3989422804014327*Math.exp(-z*z/2)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))))
+  return z<0?tail:1-tail
+ }
+ return Array.from({length:91},(_,k)=>cdf(k+25.5)-cdf(k+24.5))
+}
+function match(a,b,d){
+ const A=distribution(a,d),B=distribution(b,d)
+ const tied=sum(A.map((v,i)=>v*B[i]))
+ const ahead=sum(A.map((v,i)=>v*sum(B.slice(i+1))))
+ return [ahead,tied,1-ahead-tied]
+}
+function other(id){return id==='18B'?'3B':'18B'}
+function comparePanel(){
+ const ids=[selected,rival]
+ const picker=i=>`<select aria-label="${i?'Second':'First'} team" id="pair${i}">${options(ids[i]).replace('<option >'+ids[1-i]+'<','<option disabled>'+ids[1-i]+'<')}</select>`
+ const panel=days.map((name,d)=>{
+  const odds=match(...ids,d)
+  const rows=ids.map(id=>field[d].find(r=>r[0]===id))
+  const line=(label,get)=>`<div class="pairline"><b>${get(rows[0])}</b><span>${label}</span><b>${get(rows[1])}</b></div>`
+  return `<article class="box matchup"><h3>${name}</h3><div class="pairline labels">${[selected,'Tie',rival].map((id,i)=>'<b>'+id+' '+pct(100*odds[i])+'</b>').join('')}</div>
+   <div class="race">${odds.map(p=>'<i style="flex:'+p+'"></i>').join('')}</div>
+   ${line('Avg gross',r=>r[1].toFixed(2))}
+   ${line('Tee cost vs blue',r=>signed(summary.teeEffect[d][model.ids.indexOf(r[0])]))}
+   ${line('Field win',r=>pct(100*r[2]))}
+   ${line('Top three',r=>pct(100*r[4]))}
+   ${line('Hole model win',r=>pct(100*holes[d].win[r[0]]))}
+   ${line('Win break-even',r=>cash(1/r[2]))}</article>`
+ }).join('')
+ return `<div class="pairpick">${picker(0)}<span>vs</span>${picker(1)}</div>
+ <p class="sub">The bars show who shoots lower, with ties in gold. Field percentages include all 24 teams and a random tiebreak. Negative tee costs mean strokes saved.</p>
+ <div class="duo">${panel}</div><p class="note">${ids.map(id=>id+' · '+(flags[id]==='estimated'?'Estimated index':flags[id]?'Uncertain player match':'All three club-linked')).join(' &nbsp; / &nbsp; ')}</p>`
+}
+function compareTickets(){
+ const cases=['Base','Diffuse','Favorite heavy','Exact probability shares','Small pools','20% take']
+ const labels=['Base pools','Widely spread bets','Heavy favorite backing','Exact probability shares','Smaller pools','20% fee']
+ return `<div class="box portfolio"><div class="flex"><h3>Compare $100 tickets</h3><select id="market" aria-label="Pool scenario">${cases.map((k,i)=>'<option '+(market===i?'selected':'')+'>'+labels[i]+'</option>').join('')}</select></div>
+ <p class="note">Select a ticket to see its bets. Profit means returning more than $100. Loss columns include the stake.</p>
+ <table><thead><tr><th>Ticket</th><th>Profit</th><th>Mean net</th><th>Lose $50+</th><th>Lose $100</th></tr></thead><tbody>
+ ${names.map((name,i)=>{
+  const [p,net,,all,half]=stats[i][cases[market]]
+  return `<tr class="${i===plan?'current':''}"><td><button data-ticket="${i}">${name}</button></td><td>${pct(p)}</td><td class="${net<0?'cost':'gain'}">${cash(net)}</td><td>${pct(half)}</td><td>${all.toFixed(2)}%</td></tr>`
+ }).join('')}</tbody></table>
+ <p class="note">This scenario affects only this comparison. The cards below show the base case and individual sensitivity tests.</p></div>`
+}
+function bindExtras(){
+ for(const i of [0,1]){
+  const el=$('pair'+i)
+  if(el)el.onchange=e=>{if(i)rival=e.target.value;else selected=e.target.value;draw();$('pair'+i).focus()}
+ }
+ if($('compare'))$('compare').onclick=()=>{view=view===5?1:5;draw()}
+ if($('market'))$('market').onchange=e=>{market=e.target.selectedIndex;draw();$('market').focus()}
+ document.querySelectorAll('[data-ticket]').forEach(el=>el.onclick=()=>{
+  plan=+el.dataset.ticket;view=0;day=0;draw();$('content').scrollIntoView()
+ })
+}
+function leaders(){
+ const [first,second]=field[day]
+ const lead=(team,label)=>`<div><small>${label}</small><strong>${team[0]}${stamp(team[0])}</strong><span>${pct(team[2]*100)} win</span></div>`
+ return `<div class="leaders">${lead(first,'Favorite')}${lead(second,'Challenger')}<div><small>Median low</small><strong>${low[day].median}</strong><span>${low[day].median-70} vs par</span></div><div><small>Tie for low</small><strong>${pct(low[day].tie*100)}</strong></div></div>
+ <p class="sub">Select a team for tee effects and break-even payouts. Win uses a random tiebreak. Place covers the top two and show the top three.</p>`
+}
